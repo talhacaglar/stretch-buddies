@@ -8,7 +8,7 @@ import "Exercises.js" as Exercises
 import "Art.js" as Art
 
 // Stretch Buddies: after `intervalMinutes` of sitting the chosen character
-// (Rigo, Mochi or Porcini) pops up at the bottom of the screen in a
+// (Rigo, Mochi, Porcini, Pip, Boba or Tofu) pops up at the bottom of the screen in a
 // Stardew-style dialogue box and leads a short round of neck and back
 // stretches.
 //

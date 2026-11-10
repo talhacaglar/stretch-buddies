@@ -435,10 +435,254 @@ var characters = {
     ],
     iconColors: { o: "outline", h: "capLight", c: "cap", s: "speck", d: "gill",
       S: "base", T: "shade", e: "eye", r: "mouth" }
+  },
+
+  // Pip the Penguin: a round little penguin in a red knitted scarf.
+  pip: {
+    id: "pip",
+    name: "Pip",
+    portrait: "#cfe3f2",
+    L: 9, R: 22, T: 12, B: 31,
+    eyeRow: 5, shoulderRow: 10,
+    colors: colors({
+      outline: "#1c2233",
+      base: "#34405c", light: "#4f5f84", shade: "#262f45",
+      belly: "#fbfbf7", bellyShade: "#dfe5ec",
+      beak: "#f7a531", beakDark: "#d07a16",
+      scarf: "#e04848", scarfDark: "#a82e34",
+      arm: "#34405c", leg: "#f7a531", hand: "#34405c", handEdge: "#262f45", shoe: "#f7a531"
+    }),
+    body: function(g) {
+      var c = g.c, T = g.T, B = g.B
+      roundedBody(g, T, B, g.L, g.R, function(x, y, l, r) {
+        var cx = x - l, w = r - l
+        // White face and belly with a little heart dip at the top.
+        var white = y >= T + 3 && cx >= 3 && cx <= w - 3
+        if (y === T + 3 && (cx === 6 || cx === 7)) white = false
+        if (y === T + 2 && (cx === 4 || cx === 5 || cx === w - 4 || cx === w - 5)) white = true
+        if (white) return y >= B - 2 || cx === w - 3 ? c.bellyShade : c.belly
+        if (cx === 2) return c.light
+        if (cx >= w - 1) return c.shade
+        return c.base
+      })
+      // Tuft of feathers on top.
+      var o = g.dx(T - 1)
+      g.body(15 + o, 15 + o, T - 2, c.outline)
+      g.body(16 + o, 16 + o, T - 1, c.outline)
+      g.body(14 + o, 14 + o, T - 1, c.outline)
+    },
+    mouth: function(g) {
+      var f = g.f, y = g.fy + 10, c = g.c, p = g.p
+      if (p.mouth === "talk") {
+        g.body(15 + f, 16 + f, y, c.beak)
+        g.body(15 + f, 16 + f, y + 1, c.mouth)
+        g.body(14 + f, 17 + f, y + 2, c.beakDark)
+      } else if (p.mouth === "o" || p.mouth === "flat") {
+        g.body(15 + f, 16 + f, y, c.beak)
+        g.body(15 + f, 16 + f, y + 1, c.beakDark)
+      } else {
+        g.body(15 + f, 16 + f, y, c.beak)
+        g.body(14 + f, 17 + f, y + 1, c.beak)
+        g.body(15 + f, 16 + f, y + 2, c.beakDark)
+      }
+      if (p.chin) g.body(14 + f, 17 + f, y + 4, c.bellyShade)
+    },
+    extras: function(g) {
+      var c = g.c, T = g.T, s = g.p.sway
+      var y = T + 11
+      var o = g.dx(y)
+      g.body(g.L + o, g.R + o, y, c.scarf)
+      g.body(g.L + 1 + o, g.R - 1 + o, y + 1, c.scarfDark)
+      // The loose end flaps with the clock.
+      for (var i = 0; i < 4; i++) {
+        var ty = y + 2 + i, tx = g.L + 3 + g.dx(ty) + (i >= 2 ? s : 0)
+        g.body(tx, tx + 1, ty, i === 3 ? c.scarfDark : c.scarf)
+      }
+    },
+    icon: [
+      "....o.....",
+      "..oooooo..",
+      ".onwwnnwo.",
+      "onwwwwwwno",
+      "onwewwewno",
+      "onwewwewno",
+      "oncwyywcno",
+      "onwwyywwno",
+      "orrrrrrrro",
+      "onwRRwwwno",
+      "onnRRwwnno",
+      ".oooooooo."
+    ],
+    iconColors: { o: "outline", n: "base", w: "belly", e: "eye", c: "cheek",
+      y: "beak", r: "scarf", R: "scarfDark" }
+  },
+
+  // Boba the Bubble Tea: a cheerful cup of milk tea with a pink straw.
+  boba: {
+    id: "boba",
+    name: "Boba",
+    portrait: "#f6dfe4",
+    L: 10, R: 21, T: 12, B: 31,
+    eyeRow: 6, shoulderRow: 10,
+    colors: colors({
+      base: "#dcae7e", light: "#efcda2", shade: "#c4925f",
+      foam: "#f8e8cf", rim: "#f7c6d0", rimDark: "#e29aac",
+      dome: "#fdf9f4", domeShade: "#e9e1d6",
+      straw: "#ef6f8e", strawDark: "#c94d6e",
+      pearl: "#3b2316", pearlLight: "#7a5340",
+      arm: "#8a5530", leg: "#8a5530", hand: "#fffaf0", handEdge: "#cdb89a", shoe: "#c94d6e"
+    }),
+    body: function(g) {
+      var c = g.c, T = g.T, B = g.B
+      for (var y = T; y <= B; y++) {
+        var o = g.dx(y), l = g.L + o, r = g.R + o
+        if (y === T) { g.body(l - 1, r + 1, y, c.outline); continue }
+        if (y === T + 1) {
+          g.body(l - 1, l - 1, y, c.outline)
+          g.body(r + 1, r + 1, y, c.outline)
+          g.body(l, r, y, c.rim)
+          g.body(r - 1, r, y, c.rimDark)
+          continue
+        }
+        if (y === T + 2) { g.body(l - 1, r + 1, y, c.outline); continue }
+        if (y === B) { g.body(l + 1, r - 1, y, c.outline); continue }
+        g.body(l, l, y, c.outline)
+        g.body(r, r, y, c.outline)
+        for (var x = l + 1; x <= r - 1; x++) {
+          var col = c.base
+          var wave = (x - l) % 4 < 2 ? 0 : 1
+          if (y <= T + 3 + wave) col = c.foam
+          else if (x === l + 1) col = c.light
+          else if (x >= r - 1 || y === B - 1) col = c.shade
+          g.body(x, x, y, col)
+        }
+      }
+      // Tapioca pearls resting at the bottom.
+      var pearls = [[2, 3], [5, 3], [8, 3], [3, 6], [7, 6]]
+      for (var i = 0; i < pearls.length; i++) {
+        var py = B - pearls[i][1], px = g.L + pearls[i][0] + g.dx(py)
+        g.body(px, px + 1, py, c.pearl)
+        g.body(px, px + 1, py + 1, c.pearl)
+        g.body(px, px, py, c.pearlLight)
+      }
+    },
+    mouth: function(g) {
+      smile(g, g.fy + 11)
+      if (g.p.chin) g.body(14 + g.f, 17 + g.f, g.fy + 14, g.c.shade)
+    },
+    extras: function(g) {
+      var c = g.c, T = g.T, s = g.p.sway
+      // Straw first, so the lid sits over its lower end.
+      var sx = 18 + g.dx(T - 5)
+      for (var i = 0; i < 9; i++) {
+        var y = T - 2 - i, x = sx + Math.floor(i / 3) + (i >= 6 ? s : 0)
+        g.body(x, x, y, c.straw)
+        g.body(x + 1, x + 1, y, c.strawDark)
+      }
+      var widths = [3, 5, 6]
+      for (var k = 0; k < widths.length; k++) {
+        var dy = T - 3 + k, o = g.dx(dy), hw = widths[k]
+        var l = 16 - hw + o, r = 15 + hw + o
+        if (k === 0) { g.body(l, r, dy, c.outline); continue }
+        g.body(l, l, dy, c.outline)
+        g.body(r, r, dy, c.outline)
+        g.body(l + 1, r - 1, dy, c.dome)
+        g.body(r - 2, r - 1, dy, c.domeShade)
+        g.body(l + 2, l + 2, dy, c.white)
+      }
+    },
+    icon: [
+      "......pP..",
+      ".....pP...",
+      "...ooooo..",
+      "..odddddo.",
+      "orrrrrrrro",
+      "offffffffo",
+      "obebbbbebo",
+      "obebbbbebo",
+      "ocbbmmbbco",
+      "obkkbbkkbo",
+      "obkkbkkbbo",
+      ".oooooooo."
+    ],
+    iconColors: { o: "outline", p: "straw", P: "strawDark", d: "dome", r: "rim",
+      f: "foam", b: "base", e: "eye", c: "cheek", m: "mouth", k: "pearl" }
+  },
+
+  // Tofu the Bunny: a fluffy white rabbit with one floppy ear.
+  tofu: {
+    id: "tofu",
+    name: "Tofu",
+    portrait: "#e9e2f4",
+    L: 10, R: 21, T: 14, B: 31,
+    eyeRow: 5, shoulderRow: 9,
+    colors: colors({
+      outline: "#5a4148",
+      base: "#fbf6f0", light: "#ffffff", shade: "#e3d8cf", belly: "#fff1ea",
+      ear: "#f7b3c4", nose: "#ef7f97", whisker: "#b49a90", tail: "#ffffff",
+      arm: "#c8b6aa", leg: "#c8b6aa", hand: "#ffffff", handEdge: "#ddd0c6", shoe: "#c8b6aa"
+    }),
+    body: function(g) {
+      var c = g.c, T = g.T, B = g.B, p = g.p
+      // Fluffy tail peeking out behind.
+      var tx = g.R + g.dx(B - 4)
+      g.body(tx, tx + 2, B - 5, c.outline)
+      g.body(tx, tx + 3, B - 4, c.outline)
+      g.body(tx, tx + 2, B - 4, c.tail)
+      g.body(tx, tx + 2, B - 3, c.outline)
+      roundedBody(g, T, B, g.L, g.R, function(x, y, l, r) {
+        var cx = x - l
+        if (y >= T + 12 && y <= B - 2 && cx >= 3 && cx <= r - l - 3) return c.belly
+        if (cx === 2) return c.light
+        if (cx >= r - l - 1) return c.shade
+        return c.base
+      })
+      // Long ears: the left one stands tall, the right one flops over.
+      var e = { o: c.outline, p: c.ear, b: c.base }
+      var tall = [".oo.", "obpo", "obpo", "obpo", "obpo", "obpo", "obpo", "obbo", "obbo", "obbo"]
+      var o = g.dx(T - 5)
+      stamp(g, tall, g.L + 2 + o, T - 10 + (p.sway ? 0 : 1), e, false)
+      var flop = ["..ooo.", ".obppo", "obpbo.", "obbo..", "obbo..", "obbo..", "obbo.."]
+      stamp(g, flop, g.R - 5 + o, T - 7, e, false)
+    },
+    mouth: function(g) {
+      var f = g.f, y = g.fy + 10, c = g.c, p = g.p
+      g.body(15 + f, 16 + f, y, c.nose)
+      if (p.mouth === "talk") {
+        g.body(15 + f, 16 + f, y + 1, c.mouth)
+        g.body(15 + f, 16 + f, y + 2, c.tongue)
+      } else if (p.mouth === "o" || p.mouth === "flat") {
+        g.body(15 + f, 16 + f, y + 2, c.mouth)
+      } else {
+        g.body(14 + f, 14 + f, y + 1, c.outline)
+        g.body(15 + f, 16 + f, y + 2, c.outline)
+        g.body(17 + f, 17 + f, y + 1, c.outline)
+      }
+      if (p.chin) g.body(14 + f, 17 + f, y + 4, c.shade)
+      var w = g.dx(y)
+      g.body(g.L - 2 + w, g.L + w, y + 1, c.whisker)
+      g.body(g.R + w, g.R + 2 + w, y + 1, c.whisker)
+    },
+    extras: function(g) {},
+    icon: [
+      ".oo...ooo.",
+      "obpo.obppo",
+      "obpo.obpo.",
+      "obpoooboo.",
+      "obbbbbbbbo",
+      "obbbbbbbbo",
+      "obebbbbebo",
+      "obebbbbebo",
+      "ocbbnnbbco",
+      "obbobbobbo",
+      "obbboobbbo",
+      ".oooooooo."
+    ],
+    iconColors: { o: "outline", p: "ear", b: "base", e: "eye", c: "cheek", n: "nose" }
   }
 }
 
-var ids = ["rigo", "mochi", "porcini"]
+var ids = ["rigo", "mochi", "porcini", "pip", "boba", "tofu"]
 
 function character(id) { return characters[id] || characters.rigo }
 
@@ -523,7 +767,13 @@ function draw(ctx, unit, ox, oy, p, id) {
 // The 10x12 bar icon for character `id`.
 function drawIcon(ctx, unit, ox, oy, id) {
   var ch = character(id)
-  var run = painter(ctx, unit, ox, oy)
+  var run = function(x0, x1, y, color) {
+    if (x1 < x0) return
+    var l = Math.round(ox + x0 * unit), r = Math.round(ox + (x1 + 1) * unit)
+    var t = Math.round(oy + y * unit), b = Math.round(oy + (y + 1) * unit)
+    ctx.fillStyle = color
+    ctx.fillRect(l, t, r - l, b - t)
+  }
   for (var y = 0; y < ch.icon.length; y++)
     for (var x = 0; x < ch.icon[y].length; x++) {
       var key = ch.iconColors[ch.icon[y][x]]

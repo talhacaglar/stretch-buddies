@@ -110,5 +110,65 @@
     "one": "Rien ne presse. Les champignons sont patients. À dans %1 minute.",
     "other": "Rien ne presse. Les champignons sont patients. À dans %1 minutes."
   },
-  "porcini.skipped": "Très bien. Mais souviens-toi : même un champignon se tient droit."
+  "porcini.skipped": "Très bien. Mais souviens-toi : même un champignon se tient droit.",
+  "pip.tagline": "Un petit manchot qui se dandine avec détermination",
+  "pip.greeting.1": {
+    "one": "Coucou ! %1 minute gelé sur cette chaise. Même les manchots se dandinent. On s'étire !",
+    "other": "Coucou ! %1 minutes gelé sur cette chaise. Même les manchots se dandinent. On s'étire !"
+  },
+  "pip.greeting.2": "*flap flap* Tes épaules sont plus froides qu'un iceberg. On se réchauffe !",
+  "pip.greeting.3": "Pip au rapport ! Une minute d'étirements, puis retour sur la banquise.",
+  "pip.eager.1": "Tu es venu en te dandinant tout seul ? Pip est si fier !",
+  "pip.eager.2": "Un étirement en avance ! *battements d'ailerons joyeux* C'est parti !",
+  "pip.cheer.1": {
+    "one": "Glaci-al ! Te voilà réchauffé. Je reviens en glissant dans %1 minute.",
+    "other": "Glaci-al ! Te voilà réchauffé. Je reviens en glissant dans %1 minutes."
+  },
+  "pip.cheer.2": "Super mouvements ! Ton dos est droit comme une ligne de pêche.",
+  "pip.cheer.3": "*dandinement joyeux* Voilà un vrai champion !",
+  "pip.snoozed": {
+    "one": "D'accord ! Je vais pêcher un poisson et je reviens dans %1 minute.",
+    "other": "D'accord ! Je vais pêcher un poisson et je reviens dans %1 minutes."
+  },
+  "pip.skipped": "Oh. Pip va s'asseoir ici sur la glace et attendre, alors.",
+  "boba.tagline": "Sucré, pétillant et plein d'énergie",
+  "boba.greeting.1": {
+    "one": "Coucou ! %1 minute sans bouger ? Tes perles se déposent ! Secoue-toi avec moi !",
+    "other": "Coucou ! %1 minutes sans bouger ? Tes perles se déposent ! Secoue-toi avec moi !"
+  },
+  "boba.greeting.2": "Slurp slurp ! C'est l'heure de tout mélanger. Un petit étirement ?",
+  "boba.greeting.3": "Ton dos se courbe comme ma paille. Redressons-le !",
+  "boba.eager.1": "Ooh, un étirement en avance ! C'est trop mignon.",
+  "boba.eager.2": "Tu t'étires de toi-même ? Boba pétille de joie !",
+  "boba.cheer.1": {
+    "one": "Thé-rrible ! Bien secoué. On remplit dans %1 minute !",
+    "other": "Thé-rrible ! Bien secoué. On remplit dans %1 minutes !"
+  },
+  "boba.cheer.2": "Trop rafraîchissant ! Comme la première gorgée un jour de chaleur.",
+  "boba.cheer.3": "100 % douceur, 0 % nuque raide. Commande parfaite !",
+  "boba.snoozed": {
+    "one": "D'accord, je vais me rafraîchir au frigo %1 minute.",
+    "other": "D'accord, je vais me rafraîchir au frigo %1 minutes."
+  },
+  "boba.skipped": "Pas d'étirement ? Tes perles vont toutes couler au fond...",
+  "tofu.tagline": "Un lapin tout doux qui saute à la moindre occasion",
+  "tofu.greeting.1": {
+    "one": "*remue le nez* %1 minute sans sauter ? Aucun lapin ne tient aussi longtemps. Étire-toi avec moi !",
+    "other": "*remue le nez* %1 minutes sans sauter ? Aucun lapin ne tient aussi longtemps. Étire-toi avec moi !"
+  },
+  "tofu.greeting.2": "Hop hop ! Tes oreilles... euh, tes épaules ont l'air tendues. On s'étire.",
+  "tofu.greeting.3": "Psst, c'est Tofu. Une minute d'étirement, c'est mieux qu'une carotte. Presque.",
+  "tofu.eager.1": "Tu es arrivé en sautillant en avance ! Les oreilles de Tofu se dressent de joie.",
+  "tofu.eager.2": "Déjà en train de t'étirer ? Tu as une âme de lapin !",
+  "tofu.cheer.1": {
+    "one": "Hop-tastique ! Tout doux et souple. Je reviens en sautant dans %1 minute.",
+    "other": "Hop-tastique ! Tout doux et souple. Je reviens en sautant dans %1 minutes."
+  },
+  "tofu.cheer.2": "Si moelleux, si souple ! Tofu est fier de toi.",
+  "tofu.cheer.3": "*saut de joie* Un bond de lapin heureux, rien que pour toi !",
+  "tofu.snoozed": {
+    "one": "D'accord, je grignote une carotte et je reviens dans %1 minute.",
+    "other": "D'accord, je grignote une carotte et je reviens dans %1 minutes."
+  },
+  "tofu.skipped": "Oh... l'oreille de Tofu vient de tomber encore un peu."
 }

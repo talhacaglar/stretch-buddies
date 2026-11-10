@@ -110,5 +110,65 @@
     "one": "Nessuna fretta. I funghi sono pazienti. Ci vediamo tra %1 minuto.",
     "other": "Nessuna fretta. I funghi sono pazienti. Ci vediamo tra %1 minuti."
   },
-  "porcini.skipped": "Va bene. Ma ricorda: anche un fungo sta dritto."
+  "porcini.skipped": "Va bene. Ma ricorda: anche un fungo sta dritto.",
+  "pip.tagline": "Un pinguino minuscolo che zampetta deciso",
+  "pip.greeting.1": {
+    "one": "Ciao ciao! %1 minuto congelato su quella sedia. Anche i pinguini zampettano. Allunghiamoci!",
+    "other": "Ciao ciao! %1 minuti congelato su quella sedia. Anche i pinguini zampettano. Allunghiamoci!"
+  },
+  "pip.greeting.2": "*flap flap* Le tue spalle sono più fredde di un iceberg. Riscaldiamoci!",
+  "pip.greeting.3": "Pip a rapporto! Un minuto di stretching, poi di nuovo sul ghiaccio.",
+  "pip.eager.1": "Sei arrivato zampettando da solo? Pip è così fiero!",
+  "pip.eager.2": "Stretching in anticipo! *battiti di pinne felici* Andiamo!",
+  "pip.cheer.1": {
+    "one": "Ghiacci-ale! Ora sei caldo. Torno scivolando tra %1 minuto.",
+    "other": "Ghiacci-ale! Ora sei caldo. Torno scivolando tra %1 minuti."
+  },
+  "pip.cheer.2": "Mosse fantastiche! La tua schiena è dritta come una lenza.",
+  "pip.cheer.3": "*zampettata felice* Ecco un vero campione!",
+  "pip.snoozed": {
+    "one": "Va bene! Vado a pescare un pesce e torno tra %1 minuto.",
+    "other": "Va bene! Vado a pescare un pesce e torno tra %1 minuti."
+  },
+  "pip.skipped": "Uffa. Allora Pip si siede qui sul ghiaccio ad aspettare.",
+  "boba.tagline": "Dolce, frizzante e piena di energia",
+  "boba.greeting.1": {
+    "one": "Ehii! %1 minuto senza muoverti? Le tue perle si depositano! Agitati con me!",
+    "other": "Ehii! %1 minuti senza muoverti? Le tue perle si depositano! Agitati con me!"
+  },
+  "boba.greeting.2": "Sorso sorso! È ora di mescolare un po'. Un allungamento veloce?",
+  "boba.greeting.3": "La tua schiena si curva come la mia cannuccia. Raddrizziamola!",
+  "boba.eager.1": "Ooh, stretching in anticipo! Che dolcezza.",
+  "boba.eager.2": "Ti allunghi da solo? Boba frizza di gioia!",
+  "boba.cheer.1": {
+    "one": "Tè-rrific! Ben agitato. Ricarica tra %1 minuto!",
+    "other": "Tè-rrific! Ben agitato. Ricarica tra %1 minuti!"
+  },
+  "boba.cheer.2": "Che rinfrescante! Come il primo sorso in una giornata calda.",
+  "boba.cheer.3": "100% dolcezza, 0% collo rigido. Ordine perfetto!",
+  "boba.snoozed": {
+    "one": "Va bene, mi rinfresco in frigo per %1 minuto.",
+    "other": "Va bene, mi rinfresco in frigo per %1 minuti."
+  },
+  "boba.skipped": "Niente stretching? Le tue perle affonderanno tutte...",
+  "tofu.tagline": "Un coniglietto morbido che salta appena può",
+  "tofu.greeting.1": {
+    "one": "*muove il nasino* %1 minuto senza un salto? Nessun coniglio resiste tanto. Allungati con me!",
+    "other": "*muove il nasino* %1 minuti senza un salto? Nessun coniglio resiste tanto. Allungati con me!"
+  },
+  "tofu.greeting.2": "Hop hop! Le tue orecchie... cioè, le spalle sembrano tese. Allunghiamoci.",
+  "tofu.greeting.3": "Psst, sono Tofu. Un minuto di stretching è meglio di una carota. Quasi.",
+  "tofu.eager.1": "Sei arrivato saltellando in anticipo! Le orecchie di Tofu si drizzano di gioia.",
+  "tofu.eager.2": "Già ti allunghi? Sei un coniglietto nato!",
+  "tofu.cheer.1": {
+    "one": "Salt-astico! Morbido e flessibile. Torno saltellando tra %1 minuto.",
+    "other": "Salt-astico! Morbido e flessibile. Torno saltellando tra %1 minuti."
+  },
+  "tofu.cheer.2": "Che morbidezza, che flessibilità! Tofu è fiero di te.",
+  "tofu.cheer.3": "*salto di gioia* Un saltello felice tutto per te!",
+  "tofu.snoozed": {
+    "one": "Va bene, sgranocchio una carota e torno tra %1 minuto.",
+    "other": "Va bene, sgranocchio una carota e torno tra %1 minuti."
+  },
+  "tofu.skipped": "Oh... l'orecchio di Tofu si è abbassato ancora un po'."
 }

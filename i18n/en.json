@@ -110,5 +110,65 @@
     "one": "No hurry. Mushrooms are patient. See you in %1 minute.",
     "other": "No hurry. Mushrooms are patient. See you in %1 minutes."
   },
-  "porcini.skipped": "Very well. But remember: even a mushroom stands up straight."
+  "porcini.skipped": "Very well. But remember: even a mushroom stands up straight.",
+  "pip.tagline": "A tiny penguin who waddles with purpose",
+  "pip.greeting.1": {
+    "one": "Hi hi! %1 minute frozen in that chair. Even penguins waddle around. Let's stretch!",
+    "other": "Hi hi! %1 minutes frozen in that chair. Even penguins waddle around. Let's stretch!"
+  },
+  "pip.greeting.2": "*flap flap* Your shoulders are colder than an iceberg. Warm-up time!",
+  "pip.greeting.3": "Pip reporting for duty! One minute of stretching, then back to the ice.",
+  "pip.eager.1": "You waddled over all by yourself? Pip is so proud!",
+  "pip.eager.2": "An early stretch! *happy flipper noises* Let's go!",
+  "pip.cheer.1": {
+    "one": "Ice-cellent! You're warmed up. I'll slide back in %1 minute.",
+    "other": "Ice-cellent! You're warmed up. I'll slide back in %1 minutes."
+  },
+  "pip.cheer.2": "Cool moves! Well, warm moves. You know what I mean.",
+  "pip.cheer.3": "*happy waddle* Your back is straight as a fishing line!",
+  "pip.snoozed": {
+    "one": "Okay! I'll go catch a fish and be back in %1 minute.",
+    "other": "Okay! I'll go catch a fish and be back in %1 minutes."
+  },
+  "pip.skipped": "Aww. Pip will sit right here on the ice and wait, then.",
+  "boba.tagline": "Sweet, bubbly and full of energy",
+  "boba.greeting.1": {
+    "one": "Heyy! %1 minute sitting still? Your pearls are settling! Shake it up with me!",
+    "other": "Heyy! %1 minutes sitting still? Your pearls are settling! Shake it up with me!"
+  },
+  "boba.greeting.2": "Sip sip! Time to stir things up. A quick stretch?",
+  "boba.greeting.3": "Your back is curling like my straw. Let's straighten it out!",
+  "boba.eager.1": "Ooh, an early stretch! That's extra sweet of you.",
+  "boba.eager.2": "Stretching on your own? Boba is bubbling with joy!",
+  "boba.cheer.1": {
+    "one": "Tea-rrific! You're all shaken up. Refill in %1 minute!",
+    "other": "Tea-rrific! You're all shaken up. Refill in %1 minutes!"
+  },
+  "boba.cheer.2": "So refreshing! Like the first sip on a hot day.",
+  "boba.cheer.3": "100% sweetness, 0% stiff neck. Perfect order!",
+  "boba.snoozed": {
+    "one": "Okay, I'll chill in the fridge for %1 minute.",
+    "other": "Okay, I'll chill in the fridge for %1 minutes."
+  },
+  "boba.skipped": "No stretch? Your pearls will all sink to the bottom...",
+  "tofu.tagline": "A soft bunny who hops at every chance",
+  "tofu.greeting.1": {
+    "one": "*nose wiggle* %1 minute without a hop? Bunnies can't sit that long. Stretch with me!",
+    "other": "*nose wiggle* %1 minutes without a hop? Bunnies can't sit that long. Stretch with me!"
+  },
+  "tofu.greeting.2": "Hop hop! Your ears... I mean your shoulders, look tense. Let's stretch.",
+  "tofu.greeting.3": "Psst, it's Tofu. A minute of stretching is better than a carrot. Almost.",
+  "tofu.eager.1": "You hopped in early! Tofu's ears are standing up with joy.",
+  "tofu.eager.2": "Stretching already? You're a natural bunny!",
+  "tofu.cheer.1": {
+    "one": "Hop-tastic! Soft and limber. I'll hop back in %1 minute.",
+    "other": "Hop-tastic! Soft and limber. I'll hop back in %1 minutes."
+  },
+  "tofu.cheer.2": "So fluffy, so flexible! Tofu is proud of you.",
+  "tofu.cheer.3": "*binky* That's a happy bunny jump. For you!",
+  "tofu.snoozed": {
+    "one": "Okay, I'll nibble a carrot and come back in %1 minute.",
+    "other": "Okay, I'll nibble a carrot and come back in %1 minutes."
+  },
+  "tofu.skipped": "Oh... Tofu's ear just flopped a little bit more."
 }

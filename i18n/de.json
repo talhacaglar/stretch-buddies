@@ -110,5 +110,65 @@
     "one": "Keine Eile. Pilze sind geduldig. Bis in %1 Minute.",
     "other": "Keine Eile. Pilze sind geduldig. Bis in %1 Minuten."
   },
-  "porcini.skipped": "Nun gut. Aber denk dran: Selbst ein Pilz steht gerade."
+  "porcini.skipped": "Nun gut. Aber denk dran: Selbst ein Pilz steht gerade.",
+  "pip.tagline": "Ein kleiner Pinguin, der zielstrebig watschelt",
+  "pip.greeting.1": {
+    "one": "Hallo hallo! %1 Minute eingefroren auf dem Stuhl. Selbst Pinguine watscheln herum. Lass uns dehnen!",
+    "other": "Hallo hallo! %1 Minuten eingefroren auf dem Stuhl. Selbst Pinguine watscheln herum. Lass uns dehnen!"
+  },
+  "pip.greeting.2": "*flatter flatter* Deine Schultern sind kälter als ein Eisberg. Zeit zum Aufwärmen!",
+  "pip.greeting.3": "Pip meldet sich zum Dienst! Eine Minute dehnen, dann zurück aufs Eis.",
+  "pip.eager.1": "Du bist ganz allein hergewatschelt? Pip ist so stolz!",
+  "pip.eager.2": "Früh gedehnt! *fröhliches Flossenklatschen* Los geht's!",
+  "pip.cheer.1": {
+    "one": "Eis-zellent! Du bist aufgewärmt. Ich rutsche in %1 Minute zurück.",
+    "other": "Eis-zellent! Du bist aufgewärmt. Ich rutsche in %1 Minuten zurück."
+  },
+  "pip.cheer.2": "Coole Moves! Na ja, warme Moves. Du weißt, was ich meine.",
+  "pip.cheer.3": "*fröhliches Watscheln* Dein Rücken ist gerade wie eine Angelschnur!",
+  "pip.snoozed": {
+    "one": "Okay! Ich fang mir einen Fisch und bin in %1 Minute zurück.",
+    "other": "Okay! Ich fang mir einen Fisch und bin in %1 Minuten zurück."
+  },
+  "pip.skipped": "Ach. Dann sitzt Pip eben hier auf dem Eis und wartet.",
+  "boba.tagline": "Süß, sprudelnd und voller Energie",
+  "boba.greeting.1": {
+    "one": "Heyy! %1 Minute stillgesessen? Deine Perlen setzen sich ab! Schüttel dich mit mir!",
+    "other": "Heyy! %1 Minuten stillgesessen? Deine Perlen setzen sich ab! Schüttel dich mit mir!"
+  },
+  "boba.greeting.2": "Schlürf schlürf! Zeit, alles ordentlich umzurühren. Kurz dehnen?",
+  "boba.greeting.3": "Dein Rücken krümmt sich wie mein Strohhalm. Lass ihn uns geradebiegen!",
+  "boba.eager.1": "Ooh, früh gedehnt! Das ist extra süß von dir.",
+  "boba.eager.2": "Du dehnst dich von selbst? Boba sprudelt vor Freude!",
+  "boba.cheer.1": {
+    "one": "Tee-rrific! Gut durchgeschüttelt. Nachschub in %1 Minute!",
+    "other": "Tee-rrific! Gut durchgeschüttelt. Nachschub in %1 Minuten!"
+  },
+  "boba.cheer.2": "So erfrischend! Wie der erste Schluck an einem heißen Tag.",
+  "boba.cheer.3": "100 % Süße, 0 % steifer Nacken. Perfekte Bestellung!",
+  "boba.snoozed": {
+    "one": "Okay, ich kühle mich %1 Minute im Kühlschrank ab.",
+    "other": "Okay, ich kühle mich %1 Minuten im Kühlschrank ab."
+  },
+  "boba.skipped": "Kein Dehnen? Dann sinken deine Perlen alle auf den Boden...",
+  "tofu.tagline": "Ein flauschiger Hase, der bei jeder Gelegenheit hoppelt",
+  "tofu.greeting.1": {
+    "one": "*Nasewackeln* %1 Minute ohne Hoppeln? So lange sitzt kein Hase. Dehn dich mit mir!",
+    "other": "*Nasewackeln* %1 Minuten ohne Hoppeln? So lange sitzt kein Hase. Dehn dich mit mir!"
+  },
+  "tofu.greeting.2": "Hopp hopp! Deine Ohren... äh, Schultern sehen verspannt aus. Lass uns dehnen.",
+  "tofu.greeting.3": "Psst, ich bin's, Tofu. Eine Minute Dehnen ist besser als eine Karotte. Fast.",
+  "tofu.eager.1": "Du bist früh angehoppelt! Tofus Ohren stehen vor Freude.",
+  "tofu.eager.2": "Schon am Dehnen? Du bist ein echtes Naturhäschen!",
+  "tofu.cheer.1": {
+    "one": "Hopp-tastisch! Weich und gelenkig. Ich hoppel in %1 Minute zurück.",
+    "other": "Hopp-tastisch! Weich und gelenkig. Ich hoppel in %1 Minuten zurück."
+  },
+  "tofu.cheer.2": "So flauschig, so beweglich! Tofu ist stolz auf dich.",
+  "tofu.cheer.3": "*Freudensprung* Ein glücklicher Hasenhüpfer. Für dich!",
+  "tofu.snoozed": {
+    "one": "Okay, ich knabbere eine Karotte und komme in %1 Minute wieder.",
+    "other": "Okay, ich knabbere eine Karotte und komme in %1 Minuten wieder."
+  },
+  "tofu.skipped": "Oh... Tofus Ohr hängt jetzt noch ein bisschen tiefer."
 }

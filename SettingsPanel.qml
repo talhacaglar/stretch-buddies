@@ -156,6 +156,7 @@ Ui.Panel {
           }
 
           Flow {
+            id: castFlow
             x: Style.space(8)
             width: parent.width - Style.space(16)
             spacing: Style.space(8)
@@ -219,8 +220,10 @@ Ui.Panel {
           // ---- Character: one card per member of the cast.
           SectionLabel { text: root.t("panel.character").toUpperCase() }
 
-          Row {
+          Flow {
+            id: cardFlow
             x: Style.space(8)
+            width: parent.width - Style.space(16)
             spacing: Style.space(10)
 
             Repeater {
@@ -232,7 +235,7 @@ Ui.Panel {
                 readonly property var who: Art.character(modelData)
                 readonly property bool chosen: modelData === root.characterId
 
-                width: Style.space(112)
+                width: Math.floor((cardFlow.width - 2 * cardFlow.spacing) / 3)
                 height: cardColumn.implicitHeight + Style.space(12)
                 radius: Style.space(6)
                 color: chosen ? Util.alpha(root.accent, 0.18) : cardMouse.containsMouse ? Util.alpha(root.fg, 0.08) : "transparent"

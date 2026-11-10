@@ -4,7 +4,7 @@ Stardew-style stretch breaks for Omarchy. Every 20 minutes a pixel-art buddy pop
 
 ![Rigo leading a stretch round](screenshots/demo.gif)
 
-- **Three buddies:** Rigo the Rigatoni, Mochi the Cat and Porcini the Mushroom, each with their own voice
+- **Six buddies:** Rigo the Rigatoni, Mochi the Cat, Porcini the Mushroom, Pip the Penguin, Boba the Bubble Tea and Tofu the Bunny, each with their own voice
 - **Seven gentle desk stretches:** three per break, drawn from a shuffle bag so rounds don't repeat
 - **Eight languages:** English, Türkçe, Deutsch, Español, Français, Italiano, Русский, हिन्दी
 - **Stays out of your way:** the box never takes keyboard focus, clicks outside it pass through, and an unanswered visit skips itself after 15 seconds (hover the box to hold it)
@@ -55,7 +55,7 @@ Settings live on the widget entry in `~/.config/omarchy/shell.json`:
 | `intervalMinutes` | 5–120 | 20 |
 | `snoozeMinutes` | 1–30 | 5 |
 | `exercisesPerBreak` | 1–5 | 3 |
-| `character` | `rigo`, `mochi`, `porcini` | `rigo` |
+| `character` | `rigo`, `mochi`, `porcini`, `pip`, `boba`, `tofu` | `rigo` |
 | `language` | `auto` (follows Omarchy), `en`, `tr`, `de`, `es`, `fr`, `it`, `ru`, `hi` | `auto` |
 
 <br clear="right">
