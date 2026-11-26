@@ -8,9 +8,8 @@ import "Exercises.js" as Exercises
 import "Art.js" as Art
 
 // Stretch Buddies: after `intervalMinutes` of sitting the chosen character
-// (Rigo, Mochi, Porcini, Pip, Boba or Tofu) pops up at the bottom of the screen in a
-// Stardew-style dialogue box and leads a short round of neck and back
-// stretches.
+// (or a random buddy from the cast) pops up at the bottom of the screen in a
+// Stardew-style dialogue box and leads a short round of desk stretches.
 //
 // A service, so the countdown and the dialogue exist once however many bars
 // show the widget. Replacement bars hand widgets no service access, so the
@@ -29,8 +28,10 @@ Item {
   property int intervalMinutes: 20
   property int snoozeMinutes: 5
   property int exercisesPerBreak: 3
+  property string characterMode: "rigo"
   property string character: "rigo"
   property string language: "auto"
+  property bool deferOnFullscreen: true
   // Away this long (no input) and the sitting clock starts over.
   property int awayMinutes: 5
   // An unanswered visit passes on its own after this long. Hovering the box
@@ -38,7 +39,7 @@ Item {
   property int answerSeconds: 15
   readonly property bool dialogHovered: dialog.hovered
 
-  readonly property Catalog catalog: Catalog { language: root.language }
+  readonly property Catalog catalog: Catalog { language: root ? root.language : "auto" }
 
   property string phase: "waiting"
   property bool paused: false
@@ -51,18 +52,22 @@ Item {
   property double lastTickMs: Date.now()
   property double callEndsAtMs: 0
 
+  property var charBag: []
   property var bag: []
   property var round: []
   property int step: 0
   property double stepStartMs: 0
+  property bool stepPaused: false
+  property double stepPausedLeftMs: 0
   property string lineKey: ""
   property int lineCount: -1
   property bool cheering: false
 
   readonly property var current: phase === "exercising" && step < round.length ? round[step] : null
   readonly property real stepMs: current ? current.seconds * 1000 : 1
-  readonly property real stepProgress: current ? Math.min(1, Math.max(0, (nowMs - stepStartMs) / stepMs)) : 0
-  readonly property int stepSecondsLeft: current ? Math.max(0, Math.ceil((stepMs - (nowMs - stepStartMs)) / 1000)) : 0
+  readonly property real stepElapsedMs: current ? (stepPaused ? stepMs - stepPausedLeftMs : nowMs - stepStartMs) : 0
+  readonly property real stepProgress: current ? Math.min(1, Math.max(0, stepElapsedMs / stepMs)) : 0
+  readonly property int stepSecondsLeft: current ? Math.max(0, Math.ceil((stepMs - stepElapsedMs) / 1000)) : 0
   readonly property int callSecondsLeft: phase === "calling" ? Math.max(0, Math.ceil((callEndsAtMs - nowMs) / 1000)) : 0
   readonly property real remainingMs: paused ? pausedLeftMs : Math.max(0, dueAtMs - nowMs)
   readonly property int remainingMinutes: Math.ceil(remainingMs / 60000)
@@ -71,14 +76,48 @@ Item {
 
   // What the bar widget needs, mirrored to $XDG_RUNTIME_DIR/stretch-buddies.json.
   readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || ("/run/user/" + Quickshell.env("UID"))
+  property string statePath: runtimeDir + "/stretch-buddies.json"
   readonly property string stateJson: JSON.stringify({
-    phase: phase, paused: paused, dueAtMs: dueAtMs, pausedLeftMs: pausedLeftMs
+    phase: phase,
+    paused: paused,
+    dueAtMs: dueAtMs,
+    pausedLeftMs: pausedLeftMs,
+    character: character
   })
   onStateJsonChanged: Qt.callLater(writeState)
   Component.onCompleted: writeState()
 
   function writeState() {
     stateFile.setText(stateJson + "\n")
+  }
+
+  function nextRandomCharacter() {
+    var pool = (charBag || []).slice()
+    if (pool.length === 0) {
+      pool = Art.ids.slice()
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1))
+        var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp
+      }
+      if (pool.length > 1 && pool[0] === character) {
+        var swap = pool[0]; pool[0] = pool[1]; pool[1] = swap
+      }
+    }
+    var picked = pool.shift() || "rigo"
+    charBag = pool
+    return picked
+  }
+
+  function focusedFullscreen() {
+    var top = Hyprland.activeToplevel
+    if (top) {
+      if (top.fullscreen === true) return true
+      var ipc = top.lastIpcObject
+      if (ipc && Number(ipc.fullscreen) > 0) return true
+    }
+    var mon = Hyprland.focusedMonitor
+    if (mon && mon.activeWorkspace && mon.activeWorkspace.hasFullscreen === true) return true
+    return false
   }
 
   function minutesSitting() {
@@ -88,6 +127,7 @@ Item {
   // Start the countdown over from now.
   function restart() {
     nowMs = Date.now()
+    lastTickMs = nowMs
     cycleStartMs = nowMs
     dueAtMs = nowMs + intervalMinutes * 60000
     snoozed = false
@@ -99,6 +139,8 @@ Item {
     if (phase !== "waiting") return
     nowMs = Date.now()
     cheering = false
+    stepPaused = false
+    stepPausedLeftMs = 0
     var sat = minutesSitting()
     if (scheduled) setLine(Exercises.line(character, "greeting", Math.max(sat, intervalMinutes)))
     else setLine(Exercises.line(character, sat < intervalMinutes ? "eager" : "greeting", sat))
@@ -113,11 +155,15 @@ Item {
     step = 0
     nowMs = Date.now()
     stepStartMs = nowMs
+    stepPaused = false
+    stepPausedLeftMs = 0
     phase = round.length ? "exercising" : "waiting"
   }
 
   function next() {
     if (phase !== "exercising") return
+    stepPaused = false
+    stepPausedLeftMs = 0
     if (step + 1 >= round.length) {
       finish()
       return
@@ -127,20 +173,38 @@ Item {
     stepStartMs = nowMs
   }
 
+  function toggleStepPause() {
+    if (phase !== "exercising" || !current) return
+    nowMs = Date.now()
+    if (!stepPaused) {
+      stepPausedLeftMs = Math.max(0, stepMs - (nowMs - stepStartMs))
+      stepPaused = true
+    } else {
+      stepStartMs = nowMs - (stepMs - stepPausedLeftMs)
+      stepPaused = false
+    }
+  }
+
   function finish() {
     sittingSinceMs = Date.now()
+    stepPaused = false
+    stepPausedLeftMs = 0
     restart()
     say(Exercises.line(character, "cheer", intervalMinutes), true, 9000)
   }
 
   function snooze() {
     nowMs = Date.now()
+    stepPaused = false
+    stepPausedLeftMs = 0
     dueAtMs = nowMs + snoozeMinutes * 60000
     snoozed = true
     say(Exercises.line(character, "snoozed", snoozeMinutes), false, 4500)
   }
 
   function skip() {
+    stepPaused = false
+    stepPausedLeftMs = 0
     restart()
     say(Exercises.line(character, "skipped", 0), false, 4500)
   }
@@ -168,13 +232,17 @@ Item {
 
   function dismiss() {
     byeTimer.stop()
+    stepPaused = false
+    stepPausedLeftMs = 0
     phase = "waiting"
     round = []
+    if (!snoozed && characterMode === "random") character = nextRandomCharacter()
   }
 
   function setPaused(value) {
     if (value === paused) return
     nowMs = Date.now()
+    lastTickMs = nowMs
     if (value) {
       pausedLeftMs = Math.max(0, dueAtMs - nowMs)
     } else {
@@ -187,9 +255,12 @@ Item {
     return JSON.stringify({
       phase: phase,
       paused: paused,
+      stepPaused: stepPaused,
       remainingMinutes: remainingMinutes,
       intervalMinutes: intervalMinutes,
+      characterMode: characterMode,
       character: character,
+      deferOnFullscreen: deferOnFullscreen,
       language: catalog.code,
       exercise: current ? current.id : ""
     })
@@ -229,8 +300,16 @@ Item {
       var n = parseInt(entry[key], 10)
       return isNaN(n) ? fallback : Math.max(lo, Math.min(hi, n))
     }
+    function flag(key, fallback) {
+      var v = entry[key]
+      if (typeof v === "boolean") return v
+      if (v === "true" || v === 1 || v === "1") return true
+      if (v === "false" || v === 0 || v === "0") return false
+      return fallback
+    }
     configure(number("intervalMinutes", 20, 5, 120), number("snoozeMinutes", 5, 1, 30),
       number("exercisesPerBreak", 3, 1, 5))
+    deferOnFullscreen = flag("deferOnFullscreen", true)
     setCharacter(entry.character || "rigo")
     setLanguage(entry.language || "auto")
   }
@@ -242,7 +321,16 @@ Item {
   }
 
   function setCharacter(id) {
-    if (Art.ids.indexOf(String(id)) !== -1) character = String(id)
+    var val = String(id || "rigo")
+    if (val === "random") {
+      if (characterMode !== "random") {
+        characterMode = "random"
+        if (phase === "waiting" && !snoozed) character = nextRandomCharacter()
+      }
+    } else if (Art.ids.indexOf(val) !== -1) {
+      characterMode = val
+      character = val
+    }
   }
 
   function setLanguage(code) {
@@ -264,30 +352,44 @@ Item {
 
   FileView {
     id: stateFile
-    path: root.runtimeDir + "/stretch-buddies.json"
+    path: root ? root.statePath : ""
     watchChanges: false
     atomicWrites: true
     printErrors: false
   }
 
-  // Coarse while counting down, fine while the dialogue is up.
+  Connections {
+    target: Hyprland
+    function onRawEvent(event) {
+      if (!root) return
+      var name = event ? String(event.name || "") : ""
+      if (name === "fullscreen") {
+        if (typeof Hyprland.refreshWorkspaces === "function") Hyprland.refreshWorkspaces()
+        if (typeof Hyprland.refreshToplevels === "function") Hyprland.refreshToplevels()
+      }
+    }
+  }
+
+  // Coarse while counting down, fine while the dialogue is up, stopped while paused in waiting.
   Timer {
-    interval: root.phase === "waiting" ? 5000 : 200
+    interval: root && root.phase === "waiting" ? 5000 : 200
     repeat: true
-    running: true
+    running: root ? (!root.paused || root.phase !== "waiting") : false
     onTriggered: {
       var now = Date.now()
       var elapsed = now - root.lastTickMs
       // A long gap means the machine slept: that was not sitting.
-      if (now - root.lastTickMs > 120000 && root.phase === "waiting") {
+      if (elapsed > 120000 && root.phase === "waiting") {
         root.sittingSinceMs = now
         root.restart()
       }
       root.lastTickMs = now
       root.nowMs = now
-      if (root.phase === "waiting" && !root.paused && now >= root.dueAtMs) root.callNow(true)
-      else if (root.phase === "exercising" && now - root.stepStartMs >= root.stepMs) root.next()
-      else if (root.phase === "calling") {
+      if (root.phase === "waiting" && !root.paused && now >= root.dueAtMs) {
+        if (!root.deferOnFullscreen || !root.focusedFullscreen()) root.callNow(true)
+      } else if (root.phase === "exercising" && !root.stepPaused && now - root.stepStartMs >= root.stepMs) {
+        root.next()
+      } else if (root.phase === "calling") {
         if (root.dialogHovered) root.callEndsAtMs += elapsed
         else if (now >= root.callEndsAtMs) root.autoSkip()
       }
@@ -302,10 +404,11 @@ Item {
   // Coming back after a while away starts the sitting clock over. Idle
   // inhibitors (a playing video) still count as sitting.
   IdleMonitor {
-    enabled: root.awayMinutes > 0
-    timeout: Math.max(60, root.awayMinutes * 60)
+    enabled: root ? root.awayMinutes > 0 : false
+    timeout: Math.max(60, (root ? root.awayMinutes : 5) * 60)
     respectInhibitors: true
     onIsIdleChanged: {
+      if (!root) return
       if (isIdle) {
         if (root.phase === "calling") root.dismiss()
         return
@@ -322,7 +425,7 @@ Item {
   PanelWindow {
     id: window
 
-    readonly property bool shown: root.phase !== "waiting"
+    readonly property bool shown: root ? root.phase !== "waiting" : false
     property var targetScreen: null
 
     function focusedScreen() {
@@ -362,7 +465,7 @@ Item {
       height: implicitHeight
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
-      anchors.bottomMargin: Style.space(root.barPosition === "bottom" ? 72 : 40)
+      anchors.bottomMargin: Style.space(root && root.barPosition === "bottom" ? 72 : 40)
     }
   }
 
@@ -380,6 +483,13 @@ Item {
     function pause(): void { root.setPaused(true) }
     function resume(): void { root.setPaused(false) }
     function toggle(): void { root.setPaused(!root.paused) }
+    function pauseStep(): void { root.toggleStepPause() }
+    function snooze(): void {
+      if (root.phase === "calling" || root.phase === "exercising") root.snooze()
+    }
+    function skip(): void {
+      if (root.phase === "calling" || root.phase === "exercising") root.skip()
+    }
     function reset(): void {
       root.sittingSinceMs = Date.now()
       root.restart()

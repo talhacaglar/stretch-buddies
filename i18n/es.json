@@ -35,6 +35,9 @@
   "panel.character": "Personaje",
   "panel.language": "Idioma",
   "panel.languageAuto": "Igual que Omarchy",
+  "panel.deferFullscreen": "Esperar en pantalla completa",
+  "panel.showCountdown": "Mostrar minutos en la barra",
+  "panel.randomBuddy": "Sorpréndeme",
   "exercise.neckTilt.title": "Estiramiento lateral de cuello",
   "exercise.neckTilt.text": "Baja despacio la oreja derecha hacia el hombro derecho. Mantén los hombros abajo.",
   "exercise.neckTilt.second": "Ahora el lado izquierdo. Despacio y con suavidad.",
@@ -51,6 +54,11 @@
   "exercise.reachUp.text": "Sube los brazos por encima de la cabeza y estírate hacia el techo. Inhala profundo y exhala despacio.",
   "exercise.chestOpen.title": "Apertura de pecho",
   "exercise.chestOpen.text": "Entrelaza las manos detrás de la cabeza, abre bien los codos y eleva suavemente el pecho.",
+  "exercise.wristStretch.title": "Estiramiento de muñecas",
+  "exercise.wristStretch.text": "Extiende el brazo derecho con la palma hacia arriba y tira suavemente de los dedos hacia atrás con la otra mano.",
+  "exercise.wristStretch.second": "Ahora la mano izquierda. Mantén los hombros relajados.",
+  "exercise.eyeRest.title": "Descanso visual 20-20-20",
+  "exercise.eyeRest.text": "Aparta la vista de la pantalla y mira algo lejano o por la ventana. Parpadea despacio y suelta los hombros.",
   "rigo.tagline": "Un rigatoni con opiniones firmes sobre la postura",
   "rigo.greeting.1": {
     "one": "¡Ciao amico! Llevas %1 minuto en la silla. ¿Qué tal un minuto de estiramientos?",
@@ -170,5 +178,125 @@
     "one": "Vale, mordisqueo una zanahoria y vuelvo en %1 minuto.",
     "other": "Vale, mordisqueo una zanahoria y vuelvo en %1 minutos."
   },
-  "tofu.skipped": "Oh... la oreja de Tofu se ha caído un poquito más."
+  "tofu.skipped": "Oh... la oreja de Tofu se ha caído un poquito más.",
+  "nori.tagline": "Una bolita de arroz con disciplina de dojo",
+  "nori.greeting.1": {
+    "one": "¡Osu! %1 minuto en el escritorio. Una columna firme es como un onigiri bien prensado. ¿Listo?",
+    "other": "¡Osu! %1 minutos en el escritorio. Una columna firme es como un onigiri bien prensado. ¿Listo?"
+  },
+  "nori.greeting.2": "¡Tu postura se desmorona como arroz suelto! Volvamos a darle forma.",
+  "nori.greeting.3": "Soy Nori. ¡Un minuto de kata tranquilo para cuello y espalda!",
+  "nori.eager.1": "¿Entrenando antes de la campana? ¡Auténtico espíritu de dojo!",
+  "nori.eager.2": "¡Kata temprano! Mi alga nori cruje de orgullo. ¡Empecemos!",
+  "nori.cheer.1": {
+    "one": "¡Forma impecable! Crujiente como nori recién tostado. Vuelvo en %1 minuto.",
+    "other": "¡Forma impecable! Crujiente como nori recién tostado. Vuelvo en %1 minutos."
+  },
+  "nori.cheer.2": "Recto, sereno y firme. ¡Postura de maestro!",
+  "nori.cheer.3": "Hasta mi ciruela umeboshi sonríe. ¡Mantén esa línea!",
+  "nori.snoozed": {
+    "one": "Entendido. Descansaré en la caja bento %1 minuto.",
+    "other": "Entendido. Descansaré en la caja bento %1 minutos."
+  },
+  "nori.skipped": "¿Saltándote el entrenamiento? ¡Al menos mantén la espalda recta, aprendiz!",
+  "ponzu.tagline": "Un panda rojo que estira las patas al cielo",
+  "ponzu.greeting.1": {
+    "one": "Bostezo... ¡%1 minuto en la misma rama! Los pandas rojos alzan las patas para estirarse, ¡vamos!",
+    "other": "Bostezo... ¡%1 minutos en la misma rama! Los pandas rojos alzan las patas para estirarse, ¡vamos!"
+  },
+  "ponzu.greeting.2": "*mueve la cola anillada* Tu espalda parece hecha un ovillo. ¿Estiramos?",
+  "ponzu.greeting.3": "¡Patas arriba! No hay bambú hasta soltar esos hombros.",
+  "ponzu.eager.1": "¿Ya con las patas arriba? ¡Ponzu se despertó de golpe!",
+  "ponzu.eager.2": "¡Estiramiento temprano! ¡Mira qué grandes nos vemos!",
+  "ponzu.cheer.1": {
+    "one": "¡Genial! Alto, suelto y flexible. Bajo del árbol otra vez en %1 minuto.",
+    "other": "¡Genial! Alto, suelto y flexible. Bajo del árbol otra vez en %1 minutos."
+  },
+  "ponzu.cheer.2": "¡Tus hombros se ven diez veces más ligeros!",
+  "ponzu.cheer.3": "¡Diez de diez brotes de bambú! De vuelta a tu rama.",
+  "ponzu.snoozed": {
+    "one": "Vale, siesta rápida en la rama por %1 minuto.",
+    "other": "Vale, siesta rápida en la rama por %1 minutos."
+  },
+  "ponzu.skipped": "*baja la cola* No te encorves tanto sobre tu bambú...",
+  "piko.tagline": "Un cactus soleado que vigila tu postura desde la mesa",
+  "piko.greeting.1": {
+    "one": "¡Hola desde la esquina del escritorio! %1 minuto sin moverte: ¡hasta un cactus busca el sol!",
+    "other": "¡Hola desde la esquina del escritorio! %1 minutos sin moverte: ¡hasta un cactus busca el sol!"
+  },
+  "piko.greeting.2": "No te pongas espinoso, ¡pero tu cuello se cae! Estirémonos hacia la luz.",
+  "piko.greeting.3": "Mi flor se abrió esperando a que te sentaras derecho. ¿Un minuto?",
+  "piko.eager.1": "¡Floreciendo temprano! Vamos a estirarnos al sol.",
+  "piko.eager.2": "¿Estirando sin que te pinche? ¡Bien jugado!",
+  "piko.cheer.1": {
+    "one": "¡Erguido como un cactus del desierto! Nos vemos en %1 minuto.",
+    "other": "¡Erguido como un cactus del desierto! Nos vemos en %1 minutos."
+  },
+  "piko.cheer.2": "¡Puro sol! Ni una espina de tensión en la espalda.",
+  "piko.cheer.3": "Regado, estirado y radiante. ¡Sigue creciendo!",
+  "piko.snoozed": {
+    "one": "Tranqui, los cactus sabemos esperar. Vuelvo en %1 minuto.",
+    "other": "Tranqui, los cactus sabemos esperar. Vuelvo en %1 minutos."
+  },
+  "piko.skipped": "¡Ojo, si sigues encorvado vas a tener más pinchos que yo!",
+  "kero.tagline": "Una rana zen bajo su hoja de lluvia",
+  "kero.greeting.1": {
+    "one": "Croac. %1 minuto en ese nenúfar. Las ranas siempre se estiran antes de saltar, ¿vienes?",
+    "other": "Croac. %1 minutos en ese nenúfar. Las ranas siempre se estiran antes de saltar, ¿vienes?"
+  },
+  "kero.greeting.2": "Escucha la lluvia y baja los hombros. ¿Una pausa en el estanque?",
+  "kero.greeting.3": "Soy Kero. Tu cuello parece un resorte tenso; vamos a soltarlo.",
+  "kero.eager.1": "¿Saltando antes de hora? Suave como agua en calma.",
+  "kero.eager.2": "¡Croac! Estirar temprano deja las ondas más tranquilas.",
+  "kero.cheer.1": {
+    "one": "¡Croac-refrescante! Suelto como rana bajo lluvia tibia. Vuelvo en %1 minuto.",
+    "other": "¡Croac-refrescante! Suelto como rana bajo lluvia tibia. Vuelvo en %1 minutos."
+  },
+  "kero.cheer.2": "Mente en calma, hombros ligeros. Disfruta el estanque.",
+  "kero.cheer.3": "¡Buen salto! Tu espalda ya respira tranquila.",
+  "kero.snoozed": {
+    "one": "Sin prisa. Flotaré bajo mi hoja %1 minuto.",
+    "other": "Sin prisa. Flotaré bajo mi hoja %1 minutos."
+  },
+  "kero.skipped": "Croac... bueno, al menos afloja la mandíbula.",
+  "bao.tagline": "Un bollito al vapor que derrite la tensión",
+  "bao.greeting.1": {
+    "one": "¡Uf, recién salido de la vaporera! %1 minuto sentado endurece la masa: ¡vamos a ablandar esos hombros!",
+    "other": "¡Uf, recién salido de la vaporera! %1 minutos sentado endurece la masa: ¡vamos a ablandar esos hombros!"
+  },
+  "bao.greeting.2": "¡Ven a estirarte mientras sigo calentito y humeante!",
+  "bao.greeting.3": "Tus hombros tienen más nudos que mis pliegues. ¡Vamos a amasarlos!",
+  "bao.eager.1": "¡Pausa dim sum temprana! Estiramientos suaves y calentitos.",
+  "bao.eager.2": "¡Viniste antes de que se enfríe el vapor! Bao está feliz.",
+  "bao.cheer.1": {
+    "one": "¡Tibio, esponjoso y sin nudos! Próxima tanda en %1 minuto.",
+    "other": "¡Tibio, esponjoso y sin nudos! Próxima tanda en %1 minutos."
+  },
+  "bao.cheer.2": "¡Ligero como masa recién levada! Qué cuello tan relajado.",
+  "bao.cheer.3": "¡Al punto de vapor! Sigue cómodo en el teclado.",
+  "bao.snoozed": {
+    "one": "Vale, me quedo calentito en la cesta de bambú %1 minuto.",
+    "other": "Vale, me quedo calentito en la cesta de bambú %1 minutos."
+  },
+  "bao.skipped": "Ay, no dejes que tu postura se enfríe y se ponga dura...",
+  "rolanti.tagline": "Un hurón de taller que no deja gripar tu columna",
+  "rolanti.greeting.1": {
+    "one": "Buenas. Llevas %1 minuto al ralentí. Hasta el mejor motor se agarrota si no se mueve: soltemos el chasis.",
+    "other": "Buenas. Llevas %1 minutos al ralentí. Hasta el mejor motor se agarrota si no se mueve: soltemos el chasis."
+  },
+  "rolanti.greeting.2": "*se ajusta las gafas* Esa postura acaba de encender el testigo del cuello. Pit stop de un minuto.",
+  "rolanti.greeting.3": "Los hurones somos 90 % columna flexible. Tú vas por 0 %. Corrijamos eso.",
+  "rolanti.eager.1": "¿Parada en boxes adelantada? Telemetría impecable. Vamos.",
+  "rolanti.eager.2": "Ni esperaste al LED ámbar de aviso. Mis respetos.",
+  "rolanti.cheer.1": {
+    "one": "Chasis alineado, ralentí fino. A pista; siguiente revisión en %1 minuto.",
+    "other": "Chasis alineado, ralentí fino. A pista; siguiente revisión en %1 minutos."
+  },
+  "rolanti.cheer.2": "Cero tirones, cero cuello rígido. Vuelta limpia.",
+  "rolanti.cheer.3": "*se sube el cuello de cuero* Fino como motor caliente. Sigue así.",
+  "rolanti.snoozed": {
+    "one": "Copiado. Espero en el pit lane %1 minuto.",
+    "other": "Copiado. Espero en el pit lane %1 minutos."
+  },
+  "rolanti.skipped": "¿Saltándote boxes? Vale, pero baja esos hombros del corte de inyección."
 }

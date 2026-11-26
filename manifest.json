@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "io.github.talhacaglar.stretch-buddies",
   "name": "Stretch Buddies",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": "Talha Caglar",
   "license": "MIT",
-  "description": "Stardew-style stretch buddies for Omarchy: one of six buddies (Rigo the Rigatoni, Mochi the Cat, Porcini the Mushroom, Pip the Penguin, Boba the Bubble Tea or Tofu the Bunny) visits every 20 minutes and leads a one-minute neck and back stretch. Eight languages.",
+  "description": "Stardew-style stretch buddies for Omarchy: one of twelve pixel buddies (or a surprise buddy each break) visits every 20 minutes and leads a gentle one-minute desk stretch. Eight languages.",
   "kinds": [
     "service",
     "bar-widget"
@@ -17,7 +17,7 @@
   },
   "barWidget": {
     "displayName": "Stretch Buddies",
-    "description": "Countdown to the next stretch break. Click: settings, right click: pause, middle click: stretch now, scroll: interval.",
+    "description": "Pixel stretch buddy in the bar. Click: settings, right click: pause, middle click: stretch now, scroll: interval.",
     "category": "Productivity",
     "allowMultiple": false,
     "defaultSection": "center",
@@ -25,6 +25,8 @@
       "intervalMinutes": 20,
       "snoozeMinutes": 5,
       "exercisesPerBreak": 3,
+      "deferOnFullscreen": true,
+      "showCountdown": false,
       "character": "rigo",
       "language": "auto"
     },
@@ -57,16 +59,35 @@
         "defaultValue": 3
       },
       {
+        "key": "deferOnFullscreen",
+        "type": "boolean",
+        "label": "Wait during fullscreen",
+        "defaultValue": true
+      },
+      {
+        "key": "showCountdown",
+        "type": "boolean",
+        "label": "Show minutes on bar",
+        "defaultValue": false
+      },
+      {
         "key": "character",
         "type": "enum",
         "label": "Character",
         "options": [
+          "random",
           "rigo",
           "mochi",
           "porcini",
           "pip",
           "boba",
-          "tofu"
+          "tofu",
+          "nori",
+          "ponzu",
+          "piko",
+          "kero",
+          "bao",
+          "rolanti"
         ],
         "defaultValue": "rigo"
       },

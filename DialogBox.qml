@@ -22,6 +22,7 @@ Item {
   readonly property string phase: service ? service.phase : "waiting"
   readonly property var exercise: service ? service.current : null
   readonly property real stepProgress: service ? service.stepProgress : 0
+  readonly property bool stepPaused: service ? service.stepPaused === true : false
   readonly property string message: {
     if (!service || !catalog) return ""
     if (exercise)
@@ -34,8 +35,11 @@ Item {
   function t(key) { return catalog ? catalog.t(key) : "" }
   function num(n) { return catalog ? catalog.formatNumber(n) : String(n) }
 
-  // Style.reduceMotion only exists on newer shells; undefined means motion on.
+  // Style.duration exists on current shells; Style.reduceMotion covers 4.0.5.
   readonly property bool reduceMotion: Style["reduceMotion"] === true
+  function dur(ms) {
+    return typeof Style.duration === "function" ? Style.duration(ms) : (reduceMotion ? 0 : ms)
+  }
 
   // The service holds the auto-skip countdown while the pointer is here.
   readonly property bool hovered: hover.hovered
@@ -44,7 +48,7 @@ Item {
   // Typewriter: reveal the message a letter at a time; a click shows it all.
   property int revealed: 0
   readonly property bool typing: revealed < message.length
-  onMessageChanged: revealed = root.reduceMotion ? message.length : 0
+  onMessageChanged: revealed = root.dur(180) === 0 ? message.length : 0
 
   // Slide up and fade in each time the character appears.
   property real enter: 0
@@ -59,11 +63,11 @@ Item {
     running: false
     from: 0
     to: 1
-    duration: root.reduceMotion ? 0 : 260
-    easing.type: Easing.OutBack
+    duration: root.dur(180)
+    easing.type: Easing.OutCubic
   }
   opacity: Math.min(1, enter * 1.6)
-  transform: Translate { y: (1 - root.enter) * root.u * 10 }
+  transform: Translate { y: (1 - root.enter) * root.u * 8 }
 
   implicitHeight: frame.inset * 2 + u * 4 + portrait.height + u * 2 + plate.height
 
@@ -105,7 +109,7 @@ Item {
           anchors.centerIn: parent
           unit: root.u + 1
           character: root.cast.id
-          running: root.visible && root.active
+          running: root.visible && root.active && !root.stepPaused
           pose: root.exercise ? root.exercise.pose : (service && service.cheering ? "cheer" : "talk")
           progress: root.stepProgress
           talking: root.typing
@@ -161,7 +165,12 @@ Item {
 
       MouseArea {
         anchors.fill: parent
-        onClicked: {
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: function(event) {
+          if (event.button === Qt.RightButton) {
+            if (service) service.dismiss()
+            return
+          }
           if (root.typing) root.revealed = root.message.length
           else if (root.phase === "bye" && service) service.dismiss()
         }
@@ -251,7 +260,7 @@ Item {
         }
       }
 
-      // ---- Stretch timer: an energy-bar style countdown and a skip.
+      // ---- Stretch timer: clickable energy-bar (click to pause), halfway notch, next & close.
       Item {
         anchors.left: parent.left
         anchors.right: parent.right
@@ -275,20 +284,37 @@ Item {
             y: root.u
             height: parent.height - root.u * 2
             width: Math.max(0, (parent.width - root.u * 2) * (1 - root.stepProgress))
-            color: "#5fb83a"
+            color: root.stepPaused ? "#d99429" : "#5fb83a"
 
             Rectangle {
               anchors.left: parent.left
               anchors.right: parent.right
               anchors.top: parent.top
               height: root.u
-              color: "#8be05a"
+              color: root.stepPaused ? "#f4c369" : "#8be05a"
             }
 
             Behavior on width {
-              enabled: !root.reduceMotion
-              NumberAnimation { duration: 260 }
+              enabled: root.dur(220) > 0 && !root.stepPaused
+              NumberAnimation { duration: root.dur(220); easing.type: Easing.OutCubic }
             }
+          }
+
+          // Midpoint notch for two-sided stretches so the switch point is obvious.
+          Rectangle {
+            visible: root.exercise !== null && root.exercise.second === true
+            x: Math.round((track.width - width) / 2)
+            y: root.u
+            width: Math.max(2, root.u)
+            height: track.height - root.u * 2
+            color: "#3b1d0c"
+            opacity: 0.6
+          }
+
+          MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: if (service) service.toggleStepPause()
           }
         }
 
@@ -298,20 +324,39 @@ Item {
           anchors.rightMargin: root.u * 3
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
-          text: service ? root.t("unit.seconds").arg(root.num(service.stepSecondsLeft)) : ""
-          color: root.inkSoft
+          text: service
+            ? (root.stepPaused ? "‖ " : "") + root.t("unit.seconds").arg(root.num(service.stepSecondsLeft))
+            : ""
+          color: root.stepPaused ? "#b55d19" : root.inkSoft
           font.family: root.fontFamily
           font.pixelSize: Style.font.title + 2
           font.bold: true
+
+          MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: if (service) service.toggleStepPause()
+          }
         }
 
         PixelButton {
           id: nextButton
-          anchors.right: parent.right
+          anchors.right: closeButton.left
+          anchors.rightMargin: root.u * 2
           anchors.verticalCenter: parent.verticalCenter
           label: root.t(service && service.step + 1 >= service.round.length ? "button.finish" : "button.next")
           unit: root.u
           onClicked: if (service) service.next()
+        }
+
+        PixelButton {
+          id: closeButton
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          label: "×"
+          compact: true
+          unit: root.u
+          onClicked: if (service) service.dismiss()
         }
       }
 
@@ -333,10 +378,10 @@ Item {
         }
 
         SequentialAnimation {
-          running: arrow.visible && !root.reduceMotion
+          running: arrow.visible && root.dur(240) > 0
           loops: Animation.Infinite
-          NumberAnimation { target: bounce; property: "offset"; to: root.u * 2; duration: 260; easing.type: Easing.OutQuad }
-          NumberAnimation { target: bounce; property: "offset"; to: 0; duration: 260; easing.type: Easing.InQuad }
+          NumberAnimation { target: bounce; property: "offset"; to: root.u * 2; duration: root.dur(240); easing.type: Easing.OutQuad }
+          NumberAnimation { target: bounce; property: "offset"; to: 0; duration: root.dur(240); easing.type: Easing.InQuad }
         }
       }
     }

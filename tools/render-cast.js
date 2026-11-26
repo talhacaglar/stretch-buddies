@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Render every character in a few poses to a PNG contact sheet, straight
-// from Art.js, so new characters and poses can be reviewed without
-// reloading the shell.
+// Render every character's bar icon and poses to a PNG contact sheet, straight
+// from Art.js, so new characters, icons and poses can be reviewed without
+// reloading the shell. Also validates every 10x12 bar icon palette.
 //
 //   node tools/render-cast.js [out.png] [unit]
 //
@@ -21,14 +21,35 @@ const source = fs.readFileSync(path.join(__dirname, "..", "Art.js"), "utf8")
 const Art = vm.createContext({})
 vm.runInContext(source, Art, { filename: "Art.js" })
 
+// Validate every character's 10x12 bar icon before drawing.
+for (const id of Art.ids) {
+  const ch = Art.character(id)
+  if (!ch || ch.id !== id) throw new Error(`missing character definition for '${id}'`)
+  if (!Array.isArray(ch.icon) || ch.icon.length !== Art.ICON_H)
+    throw new Error(`${id}.icon must have ${Art.ICON_H} rows`)
+  ch.icon.forEach((row, y) => {
+    if (typeof row !== "string" || row.length !== Art.ICON_W)
+      throw new Error(`${id}.icon[${y}] must be ${Art.ICON_W} chars wide`)
+    for (const glyph of row) {
+      if (glyph === ".") continue
+      const colorName = ch.iconColors && ch.iconColors[glyph]
+      if (!colorName || !ch.colors[colorName])
+        throw new Error(`${id}.icon[${y}] uses unmapped glyph '${glyph}'`)
+    }
+  })
+}
+
 const poses = [
   ["idle", 0, 0], ["talk", 0.1, 0, true], ["neckTilt", 2, 0.3],
-  ["shoulderRoll", 0.5, 0], ["twist", 2, 0.3], ["reachUp", 0.5, 0], ["cheer", 0.1, 0]
+  ["shoulderRoll", 0.5, 0], ["wristStretch", 0.5, 0.25], ["eyeRest", 0.5, 0],
+  ["reachUp", 0.5, 0], ["cheer", 0.1, 0]
 ]
 
 const pad = 2 * unit
+const iconColW = (Art.ICON_W * 2 + 4) * unit
 const cellW = Art.W * unit + pad, cellH = Art.H * unit + pad
-const width = cellW * poses.length + pad, height = cellH * Art.ids.length + pad
+const width = pad + iconColW + pad + cellW * poses.length
+const height = cellH * Art.ids.length + pad
 const pixels = Buffer.alloc(width * height * 4)
 
 function parse(color) {
@@ -50,13 +71,19 @@ function fill(x, y, w, h, [r, g, b, a]) {
     }
 }
 
-// A canvas context with just what Art.draw uses.
+// A canvas context with just what Art.draw and Art.drawIcon use.
 const ctx = { fillStyle: "#000000", fillRect(x, y, w, h) { fill(x, y, w, h, parse(this.fillStyle)) } }
 
 fill(0, 0, width, height, parse("#fbe3b0"))
 Art.ids.forEach((id, row) => {
+  const ch = Art.character(id)
+  const rowY = pad + row * cellH
+  const badgeH = (Art.ICON_H * 2 + 4) * unit
+  const badgeY = rowY + Math.round((Art.H * unit - badgeH) / 2)
+  fill(pad, badgeY, iconColW, badgeH, parse(ch.portrait || "#efcd8c"))
+  Art.drawIcon(ctx, unit * 2, pad + 2 * unit, badgeY + 2 * unit, id)
   poses.forEach(([name, t, progress, talking], col) => {
-    Art.draw(ctx, unit, pad + col * cellW, pad + row * cellH, Art.pose(name, t, progress, talking), id)
+    Art.draw(ctx, unit, pad + iconColW + pad + col * cellW, rowY, Art.pose(name, t, progress, talking), id)
   })
 })
 
@@ -91,4 +118,4 @@ fs.writeFileSync(out, Buffer.concat([
   Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
   chunk("IHDR", header), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0))
 ]))
-console.log(`wrote ${out} (${width}x${height})`)
+console.log(`wrote ${out} (${width}x${height}, ${Art.ids.length} characters)`)

@@ -6,9 +6,10 @@ import qs.Commons as Commons
 import qs.Ui as Ui
 import "Art.js" as Art
 
-// The bar button: the chosen character's pixel head and the minutes until
-// it visits. Click opens the settings panel, right click pauses or resumes,
-// middle click stretches now, and scrolling changes the interval.
+// The bar button: the chosen character's pixel head (and optionally the
+// minutes until it visits). Click opens the settings panel, right click
+// pauses or resumes, middle click stretches now, and scrolling changes the
+// interval.
 //
 // Replacement bars give widgets no access to plugin services, so this reads
 // the state file the service keeps in $XDG_RUNTIME_DIR and sends commands
@@ -33,13 +34,27 @@ Ui.BarWidget {
     var n = parseInt(value(name, fallback), 10)
     return isNaN(n) ? fallback : Math.max(lo, Math.min(hi, n))
   }
+  function boolSetting(name, fallback) {
+    var v = value(name, fallback)
+    if (typeof v === "boolean") return v
+    if (v === "true" || v === 1 || v === "1") return true
+    if (v === "false" || v === 0 || v === "0") return false
+    return fallback
+  }
 
   readonly property int intervalMinutes: intSetting("intervalMinutes", 20, 5, 120)
   readonly property int snoozeMinutes: intSetting("snoozeMinutes", 5, 1, 30)
   readonly property int exercisesPerBreak: intSetting("exercisesPerBreak", 3, 1, 5)
-  readonly property string characterId: {
+  readonly property bool showCountdown: boolSetting("showCountdown", false)
+  readonly property bool deferOnFullscreen: boolSetting("deferOnFullscreen", true)
+  readonly property string characterSetting: {
     var id = String(value("character", "rigo"))
-    return Art.ids.indexOf(id) !== -1 ? id : "rigo"
+    return id === "random" || Art.ids.indexOf(id) !== -1 ? id : "rigo"
+  }
+  readonly property string characterId: {
+    if (characterSetting !== "random") return characterSetting
+    var fromState = state && state.character ? String(state.character) : ""
+    return Art.ids.indexOf(fromState) !== -1 ? fromState : "rigo"
   }
   readonly property string languageSetting: {
     var code = String(value("language", "auto"))
@@ -81,9 +96,9 @@ Ui.BarWidget {
     if (api && typeof api.updateEntryInline === "function") {
       api.updateEntryInline("io.github.talhacaglar.stretch-buddies", entry)
     } else {
-      var numeric = typeof v === "number"
+      var jsonLiteral = typeof v === "number" || typeof v === "boolean"
       Quickshell.execDetached(["bash", "-lc", 'exec omarchy-bar "$@"', "bash",
-        "set", "io.github.talhacaglar.stretch-buddies", name, String(v)].concat(numeric ? ["--json"] : []))
+        "set", "io.github.talhacaglar.stretch-buddies", name, String(v)].concat(jsonLiteral ? ["--json"] : []))
     }
   }
 
@@ -107,7 +122,7 @@ Ui.BarWidget {
   }
 
   function label() {
-    if (!state || visiting || vertical) return ""
+    if (!showCountdown || !state || visiting || vertical) return ""
     return paused ? "‖" : strings.t("bar.minutes").arg(strings.formatNumber(remainingMinutes))
   }
 
@@ -118,6 +133,12 @@ Ui.BarWidget {
     else if (paused) when = strings.t("tooltip.paused").arg(characterName)
     else when = strings.tn("tooltip.coming", remainingMinutes).arg(characterName).arg(strings.formatNumber(remainingMinutes))
     return when + "\n" + strings.t("tooltip.hints")
+  }
+
+  readonly property string currentTooltip: tooltip()
+  onCurrentTooltipChanged: {
+    if (mouse.containsMouse && root.bar && root.bar.showTooltip)
+      root.bar.showTooltip(button, currentTooltip)
   }
 
   // Shape contract for shell summon/hide/toggle routing: the bar talks to
@@ -170,12 +191,12 @@ Ui.BarWidget {
     onFileChanged: reload()
   }
 
-  // Minute display between writes; also retries until the service has
-  // written its first state.
+  // Runs only while waiting for the first state file, while hovered, or when
+  // the bar countdown text is shown and actively counting down.
   Timer {
     interval: root.state ? 10000 : 2000
     repeat: true
-    running: true
+    running: !root.state || (root.showCountdown && !root.paused && !root.visiting) || mouse.containsMouse
     onTriggered: {
       root.nowMs = Date.now()
       if (!root.state) stateFile.reload()
@@ -203,7 +224,9 @@ Ui.BarWidget {
 
     readonly property color fg: root.bar && root.bar.barForeground ? root.bar.barForeground : Commons.Color.foreground
     readonly property color urgent: root.bar && root.bar.urgent ? root.bar.urgent : Commons.Color.urgent
-    readonly property int unit: Math.max(1, Math.floor((root.barSize - Style.space(10)) / Art.ICON_H))
+    // As tall as the bar's icon canvas (16 px by default), with a fallback for Omarchy 4.0.5.
+    readonly property real iconCanvas: Style.bar && Style.bar.iconCanvas ? Style.bar.iconCanvas : Math.max(12, root.barSize - Style.space(10))
+    readonly property real unit: iconCanvas / Art.ICON_H
     property var registeredBar: null
 
     function syncClickRegistration() {
@@ -242,7 +265,7 @@ Ui.BarWidget {
     Grid {
       id: content
       anchors.centerIn: parent
-      columns: root.vertical ? 1 : 2
+      columns: root.vertical || label.text === "" ? 1 : 2
       spacing: Style.space(5)
       verticalItemAlignment: Grid.AlignVCenter
       horizontalItemAlignment: Grid.AlignHCenter
@@ -251,8 +274,8 @@ Ui.BarWidget {
       Canvas {
         id: icon
         readonly property string who: root.characterId
-        width: Art.ICON_W * button.unit
-        height: Art.ICON_H * button.unit
+        width: Math.round(Art.ICON_W * button.unit)
+        height: Math.round(Art.ICON_H * button.unit)
         antialiasing: false
         onWhoChanged: requestPaint()
         onWidthChanged: requestPaint()
@@ -280,15 +303,26 @@ Ui.BarWidget {
       acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
       hoverEnabled: true
       cursorShape: Qt.PointingHandCursor
-      onEntered: if (root.bar && root.bar.showTooltip) root.bar.showTooltip(button, root.tooltip())
+      onEntered: {
+        root.nowMs = Date.now()
+        if (root.bar && root.bar.showTooltip) root.bar.showTooltip(button, root.currentTooltip)
+      }
       onExited: button.hideTooltip()
       onClicked: function(event) {
-        button.hideTooltip()
-        if (event.button === Qt.RightButton) root.togglePause()
-        else if (event.button === Qt.MiddleButton) root.stretchNow()
-        else root.toggle()
+        if (event.button === Qt.RightButton) {
+          root.togglePause()
+        } else if (event.button === Qt.MiddleButton) {
+          button.hideTooltip()
+          root.stretchNow()
+        } else {
+          button.hideTooltip()
+          root.toggle()
+        }
       }
-      onWheel: function(wheel) { root.nudgeInterval(wheel.angleDelta.y > 0 ? 5 : -5) }
+      onWheel: function(wheel) {
+        root.nowMs = Date.now()
+        root.nudgeInterval(wheel.angleDelta.y > 0 ? 5 : -5)
+      }
     }
   }
 }

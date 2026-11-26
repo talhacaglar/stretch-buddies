@@ -12,7 +12,9 @@ var all = [
   { id: "scapula", pose: "scapula", seconds: 15, second: false },
   { id: "twist", pose: "twist", seconds: 20, second: true },
   { id: "reachUp", pose: "reachUp", seconds: 12, second: false },
-  { id: "chestOpen", pose: "chestOpen", seconds: 12, second: false }
+  { id: "chestOpen", pose: "chestOpen", seconds: 12, second: false },
+  { id: "wristStretch", pose: "wristStretch", seconds: 16, second: true },
+  { id: "eyeRest", pose: "eyeRest", seconds: 20, second: false }
 ]
 
 // How many numbered variants each kind of line has, per character, and

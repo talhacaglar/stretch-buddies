@@ -35,6 +35,9 @@
   "panel.character": "Character",
   "panel.language": "Language",
   "panel.languageAuto": "Same as Omarchy",
+  "panel.deferFullscreen": "Wait during fullscreen",
+  "panel.showCountdown": "Show minutes on bar",
+  "panel.randomBuddy": "Surprise me",
   "exercise.neckTilt.title": "Neck side stretch",
   "exercise.neckTilt.text": "Slowly lower your right ear toward your right shoulder. Keep your shoulders down.",
   "exercise.neckTilt.second": "Now the left side. Slow and gentle.",
@@ -51,6 +54,11 @@
   "exercise.reachUp.text": "Raise your arms overhead and reach for the ceiling. Breathe in deeply, then slowly out.",
   "exercise.chestOpen.title": "Chest opener",
   "exercise.chestOpen.text": "Clasp your hands behind your head, open your elbows wide and gently lift your chest.",
+  "exercise.wristStretch.title": "Wrist & finger stretch",
+  "exercise.wristStretch.text": "Extend your right arm forward with your palm up, and gently pull your fingers back with your left hand.",
+  "exercise.wristStretch.second": "Now the left hand. Keep your shoulders soft.",
+  "exercise.eyeRest.title": "20-20-20 eye rest",
+  "exercise.eyeRest.text": "Look away from the screen at something far across the room or out the window. Blink slowly and let your shoulders drop.",
   "rigo.tagline": "Rigatoni with strong opinions about posture",
   "rigo.greeting.1": {
     "one": "Ciao amico! You've been sitting for %1 minute. How about a one-minute stretch?",
@@ -170,5 +178,125 @@
     "one": "Okay, I'll nibble a carrot and come back in %1 minute.",
     "other": "Okay, I'll nibble a carrot and come back in %1 minutes."
   },
-  "tofu.skipped": "Oh... Tofu's ear just flopped a little bit more."
+  "tofu.skipped": "Oh... Tofu's ear just flopped a little bit more.",
+  "nori.tagline": "A tidy rice ball with dojo discipline",
+  "nori.greeting.1": {
+    "one": "Osu! %1 minute at your desk. A sturdy spine is like a well-pressed onigiri. Ready?",
+    "other": "Osu! %1 minutes at your desk. A sturdy spine is like a well-pressed onigiri. Ready?"
+  },
+  "nori.greeting.2": "Your shoulders are crumbling like loose rice! Let's wrap things back into form.",
+  "nori.greeting.3": "Nori here. One calm minute of kata for your neck and back!",
+  "nori.eager.1": "Training before the bell rings? True dojo spirit!",
+  "nori.eager.2": "Early kata! My seaweed wrapper is crisp with pride. Begin!",
+  "nori.cheer.1": {
+    "one": "Crisp form! Fresh as toasted nori. Back on patrol in %1 minute.",
+    "other": "Crisp form! Fresh as toasted nori. Back on patrol in %1 minutes."
+  },
+  "nori.cheer.2": "Balanced, upright, unshakeable. Masterful posture!",
+  "nori.cheer.3": "Even my pickled plum is smiling. Carry that posture forward!",
+  "nori.snoozed": {
+    "one": "Understood. I will rest in the bento box for %1 minute.",
+    "other": "Understood. I will rest in the bento box for %1 minutes."
+  },
+  "nori.skipped": "Skipping training? Keep your spine tall anyway, student!",
+  "ponzu.tagline": "A red panda whose paws go straight up",
+  "ponzu.greeting.1": {
+    "one": "Yawn... %1 minute in one spot! Red pandas stand tall with paws up—do it with me!",
+    "other": "Yawn... %1 minutes in one spot! Red pandas stand tall with paws up—do it with me!"
+  },
+  "ponzu.greeting.2": "*rustles bushy tail* Your back looks curled up on a tiny branch. Stretch break?",
+  "ponzu.greeting.3": "Paws up! No bamboo until we loosen those shoulders.",
+  "ponzu.eager.1": "Ooh, paws up already? Ponzu is wide awake for this!",
+  "ponzu.eager.2": "Early stretch! Look how big and tall we are!",
+  "ponzu.cheer.1": {
+    "one": "Pawsome! Big, tall and super limber. I'll climb back down in %1 minute.",
+    "other": "Pawsome! Big, tall and super limber. I'll climb back down in %1 minutes."
+  },
+  "ponzu.cheer.2": "Tail-waggingly good! Your shoulders look ten times lighter.",
+  "ponzu.cheer.3": "Ten out of ten bamboo shoots! Back to your tree.",
+  "ponzu.snoozed": {
+    "one": "Okay, quick tree-branch snooze for %1 minute.",
+    "other": "Okay, quick tree-branch snooze for %1 minutes."
+  },
+  "ponzu.skipped": "*droops striped tail* Don't hunch over your bamboo...",
+  "piko.tagline": "A sunny desk cactus who watches your posture",
+  "piko.greeting.1": {
+    "one": "Hey from the desk corner! %1 minute without moving—even a cactus leans for the sun!",
+    "other": "Hey from the desk corner! %1 minutes without moving—even a cactus leans for the sun!"
+  },
+  "piko.greeting.2": "Don't be prickly—your neck is drooping! Let's reach toward the light.",
+  "piko.greeting.3": "My flower bloomed waiting for you to sit up straight. One-minute stretch?",
+  "piko.eager.1": "Look at you blooming early! Let's soak up a stretch.",
+  "piko.eager.2": "Stretching without a poke? Sharp move!",
+  "piko.cheer.1": {
+    "one": "Looking sharp! Standing tall like a desert saguaro. See you in %1 minute.",
+    "other": "Looking sharp! Standing tall like a desert saguaro. See you in %1 minutes."
+  },
+  "piko.cheer.2": "Pure sunshine! Not a single stiff spine in sight.",
+  "piko.cheer.3": "Watered, stretched and thriving. Keep growing!",
+  "piko.snoozed": {
+    "one": "All good, cacti are pros at waiting. Back in %1 minute.",
+    "other": "All good, cacti are pros at waiting. Back in %1 minutes."
+  },
+  "piko.skipped": "Careful, stay hunched like that and you'll look pricklier than me!",
+  "kero.tagline": "A pond-zen frog under a raindrop leaf",
+  "kero.greeting.1": {
+    "one": "Ribbit. %1 minute on that lily pad. Frogs always uncoil before they leap—join me?",
+    "other": "Ribbit. %1 minutes on that lily pad. Frogs always uncoil before they leap—join me?"
+  },
+  "kero.greeting.2": "Listen to the rain and drop your shoulders. Quick pond stretch?",
+  "kero.greeting.3": "Kero here. Your neck looks tighter than a coiled spring. Let's unwind.",
+  "kero.eager.1": "Hopping in ahead of schedule? Smooth as pond water.",
+  "kero.eager.2": "Ribbit! Early stretches bring the calmest ripples.",
+  "kero.cheer.1": {
+    "one": "Ribbit-refreshing! Loose as a frog in warm rain. Back in %1 minute.",
+    "other": "Ribbit-refreshing! Loose as a frog in warm rain. Back in %1 minutes."
+  },
+  "kero.cheer.2": "Still mind, easy shoulders. Enjoy the calm pond.",
+  "kero.cheer.3": "Nice leap! Your spine is thanking you already.",
+  "kero.snoozed": {
+    "one": "No splash. I'll float under my leaf for %1 minute.",
+    "other": "No splash. I'll float under my leaf for %1 minutes."
+  },
+  "kero.skipped": "Ribbit... alright, at least unclench your jaw on that lily pad.",
+  "bao.tagline": "A warm steamed bun who melts tension away",
+  "bao.greeting.1": {
+    "one": "Phew, fresh out of the steamer! %1 minute sitting makes doughy shoulders stiff—let's soften up!",
+    "other": "Phew, fresh out of the steamer! %1 minutes sitting makes doughy shoulders stiff—let's soften up!"
+  },
+  "bao.greeting.2": "Come stretch while I'm still steaming warm! One cozy minute?",
+  "bao.greeting.3": "Your shoulders feel knotted tighter than my top pleats. Let's knead them out!",
+  "bao.eager.1": "Early dim sum break! Warm, fluffy stretches coming right up.",
+  "bao.eager.2": "You called before the steam cooled! Bao is delighted.",
+  "bao.cheer.1": {
+    "one": "Warm, soft and tension-free! Next fresh batch in %1 minute.",
+    "other": "Warm, soft and tension-free! Next fresh batch in %1 minutes."
+  },
+  "bao.cheer.2": "Light as rising dough! Your neck looks so relaxed.",
+  "bao.cheer.3": "Steamy perfection! Stay cozy at the keyboard.",
+  "bao.snoozed": {
+    "one": "Okay, I'll stay warm in the bamboo basket for %1 minute.",
+    "other": "Okay, I'll stay warm in the bamboo basket for %1 minutes."
+  },
+  "bao.skipped": "Aw, don't let your posture go cold and stale...",
+  "rolanti.tagline": "A garage ferret who refuses to let your spine seize up",
+  "rolanti.greeting.1": {
+    "one": "Yo. You've been idling for %1 minute. Even a clean engine seizes up—let's loosen the chassis.",
+    "other": "Yo. You've been idling for %1 minutes. Even a clean engine seizes up—let's loosen the chassis."
+  },
+  "rolanti.greeting.2": "*adjusts shades* That posture is throwing a check-spine light. Pit stop, one minute.",
+  "rolanti.greeting.3": "Ferrets are 90% flexible spine. You're currently 0%. Let's fix the ratio.",
+  "rolanti.eager.1": "Early pit stop? Clean telemetry. Let's roll.",
+  "rolanti.eager.2": "Didn't even wait for the amber warning LED. Respect.",
+  "rolanti.cheer.1": {
+    "one": "Chassis aligned, idle smooth. Back on the track—next check in %1 minute.",
+    "other": "Chassis aligned, idle smooth. Back on the track—next check in %1 minutes."
+  },
+  "rolanti.cheer.2": "Zero knock, zero neck tension. Clean run.",
+  "rolanti.cheer.3": "*flicks jacket collar* Smooth as a warm flat-six. Carry on.",
+  "rolanti.snoozed": {
+    "one": "Copy that. Holding in the pit lane for %1 minute.",
+    "other": "Copy that. Holding in the pit lane for %1 minutes."
+  },
+  "rolanti.skipped": "Waving off the pit stop? Fine—at least drop your shoulders off the rev limiter."
 }
