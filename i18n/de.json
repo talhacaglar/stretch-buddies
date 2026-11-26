@@ -89,10 +89,10 @@
   "mochi.eager.1": "Du kommst freiwillig zum Dehnen? Schnurr-fekt!",
   "mochi.eager.2": "Früh dehnen? Mochi ist einverstanden. Mrrp!",
   "mochi.cheer.1": {
-    "one": "Schnurr-fekt! Du dehnst dich wie eine Profi-Katze. Bis in %1 Minute.",
-    "other": "Schnurr-fekt! Du dehnst dich wie eine Profi-Katze. Bis in %1 Minuten."
+    "one": "Wunderbar! Du hast dich gestreckt wie eine echte Hauskatze. Bis in %1 Minute.",
+    "other": "Wunderbar! Du hast dich gestreckt wie eine echte Hauskatze. Bis in %1 Minuten."
   },
-  "mochi.cheer.2": "Miau-ßergewöhnlich! Jetzt hast du dir ein Nickerchen verdient... nur Spaß, zurück an die Arbeit.",
+  "mochi.cheer.2": "Herrlich! Jetzt ein kurzes Nickerchen... nur Spaß, weiter geht's.",
   "mochi.cheer.3": "Deine Wirbelsäule ist glücklich. Mochi ist glücklich. Alle sind glücklich.",
   "mochi.snoozed": {
     "one": "Na gut. In %1 Minute sitze ich auf deiner Tastatur.",
@@ -129,8 +129,8 @@
   "pip.eager.1": "Du bist ganz allein hergewatschelt? Pip ist so stolz!",
   "pip.eager.2": "Früh gedehnt! *fröhliches Flossenklatschen* Los geht's!",
   "pip.cheer.1": {
-    "one": "Eis-zellent! Du bist aufgewärmt. Ich rutsche in %1 Minute zurück.",
-    "other": "Eis-zellent! Du bist aufgewärmt. Ich rutsche in %1 Minuten zurück."
+    "one": "Klasse, jetzt bist du richtig aufgewärmt! Ich schaue in %1 Minute wieder vorbei.",
+    "other": "Klasse, jetzt bist du richtig aufgewärmt! Ich schaue in %1 Minuten wieder vorbei."
   },
   "pip.cheer.2": "Coole Moves! Na ja, warme Moves. Du weißt, was ich meine.",
   "pip.cheer.3": "*fröhliches Watscheln* Dein Rücken ist gerade wie eine Angelschnur!",
@@ -149,8 +149,8 @@
   "boba.eager.1": "Ooh, früh gedehnt! Das ist extra süß von dir.",
   "boba.eager.2": "Du dehnst dich von selbst? Boba sprudelt vor Freude!",
   "boba.cheer.1": {
-    "one": "Tee-rrific! Gut durchgeschüttelt. Nachschub in %1 Minute!",
-    "other": "Tee-rrific! Gut durchgeschüttelt. Nachschub in %1 Minuten!"
+    "one": "Wie erfrischend! Locker und wach. Bis in %1 Minute!",
+    "other": "Wie erfrischend! Locker und wach. Bis in %1 Minuten!"
   },
   "boba.cheer.2": "So erfrischend! Wie der erste Schluck an einem heißen Tag.",
   "boba.cheer.3": "100 % Süße, 0 % steifer Nacken. Perfekte Bestellung!",
@@ -169,8 +169,8 @@
   "tofu.eager.1": "Du bist früh angehoppelt! Tofus Ohren stehen vor Freude.",
   "tofu.eager.2": "Schon am Dehnen? Du bist ein echtes Naturhäschen!",
   "tofu.cheer.1": {
-    "one": "Hopp-tastisch! Weich und gelenkig. Ich hoppel in %1 Minute zurück.",
-    "other": "Hopp-tastisch! Weich und gelenkig. Ich hoppel in %1 Minuten zurück."
+    "one": "Super! Ganz locker und beweglich. Ich bin in %1 Minute wieder da.",
+    "other": "Super! Ganz locker und beweglich. Ich bin in %1 Minuten wieder da."
   },
   "tofu.cheer.2": "So flauschig, so beweglich! Tofu ist stolz auf dich.",
   "tofu.cheer.3": "*Freudensprung* Ein glücklicher Hasenhüpfer. Für dich!",
@@ -179,124 +179,124 @@
     "other": "Okay, ich knabbere eine Karotte und komme in %1 Minuten wieder."
   },
   "tofu.skipped": "Oh... Tofus Ohr hängt jetzt noch ein bisschen tiefer.",
-  "nori.tagline": "Ein ordentliches Reisbällchen mit Dojo-Disziplin",
+  "nori.tagline": "Ein ordentliches Reisbällchen mit Sinn für gute Haltung",
   "nori.greeting.1": {
-    "one": "Osu! %1 Minute am Schreibtisch. Ein starker Rücken ist wie ein fest geformtes Onigiri. Bereit?",
-    "other": "Osu! %1 Minuten am Schreibtisch. Ein starker Rücken ist wie ein fest geformtes Onigiri. Bereit?"
+    "one": "Hey! Du sitzt seit %1 Minute am Schreibtisch. Richten wir uns kurz eine Minute auf?",
+    "other": "Hey! Du sitzt seit %1 Minuten am Schreibtisch. Richten wir uns kurz eine Minute auf?"
   },
-  "nori.greeting.2": "Deine Haltung bröselt wie lockerer Reis! Bringen wir sie wieder in Form.",
-  "nori.greeting.3": "Hier ist Nori. Eine ruhige Minute Kata für Nacken und Rücken!",
-  "nori.eager.1": "Training vor dem Gong? Echter Dojo-Geist!",
-  "nori.eager.2": "Frühe Kata! Mein Nori-Blatt knistert vor Stolz. Los!",
+  "nori.greeting.2": "Deine Schultern fallen nach vorn. Bringen wir deine Haltung kurz in Ordnung.",
+  "nori.greeting.3": "Hier ist Nori. Zeit für eine ruhige Minute für Nacken und Rücken.",
+  "nori.eager.1": "Vor der Zeit Pause gemacht? Gute Disziplin – fangen wir an!",
+  "nori.eager.2": "Früh dran heute! Wer sich rechtzeitig streckt, verspannt gar nicht erst.",
   "nori.cheer.1": {
-    "one": "Knackige Form! Frisch wie geröstetes Nori. Zurück auf Streife in %1 Minute.",
-    "other": "Knackige Form! Frisch wie geröstetes Nori. Zurück auf Streife in %1 Minuten."
+    "one": "Schön aufrecht! Sieht direkt viel entspannter aus. Bis in %1 Minute.",
+    "other": "Schön aufrecht! Sieht direkt viel entspannter aus. Bis in %1 Minuten."
   },
-  "nori.cheer.2": "Aufrecht, ruhig, unerschütterlich. Meisterhafte Haltung!",
-  "nori.cheer.3": "Selbst meine Umeboshi lächelt. Halte diese Linie!",
+  "nori.cheer.2": "Aufrecht atmet es sich gleich viel leichter. Gut gemacht!",
+  "nori.cheer.3": "Alles wieder im Lot. Behalte die lockere Haltung bei!",
   "nori.snoozed": {
-    "one": "Verstanden. Ich ruhe %1 Minute in der Bento-Box.",
-    "other": "Verstanden. Ich ruhe %1 Minuten in der Bento-Box."
+    "one": "Alles klar, mach kurz fertig – ich melde mich in %1 Minute wieder.",
+    "other": "Alles klar, mach kurz fertig – ich melde mich in %1 Minuten wieder."
   },
-  "nori.skipped": "Training auslassen? Dann sitz wenigstens aufrecht, Schüler!",
-  "ponzu.tagline": "Ein Roter Panda, der die Pfoten hochreißt",
+  "nori.skipped": "Diesmal auslassen? Dann lehn dich wenigstens zurück und sitz gerade!",
+  "ponzu.tagline": "Ein gemütlicher Roter Panda, der sich gern lang streckt",
   "ponzu.greeting.1": {
-    "one": "Gähn... %1 Minute auf demselben Ast! Rote Pandas strecken die Pfoten hoch – mach mit!",
-    "other": "Gähn... %1 Minuten auf demselben Ast! Rote Pandas strecken die Pfoten hoch – mach mit!"
+    "one": "Du sitzt schon %1 Minute zusammengekauert da! Komm, strecken wir die Arme weit nach oben.",
+    "other": "Du sitzt schon %1 Minuten zusammengekauert da! Komm, strecken wir die Arme weit nach oben."
   },
-  "ponzu.greeting.2": "*wedelt mit dem Ringelschwanz* Dein Rücken rollt sich ein. Kurze Dehnpause?",
-  "ponzu.greeting.3": "Pfoten hoch! Kein Bambus, bis die Schultern locker sind.",
-  "ponzu.eager.1": "Oh, Pfoten schon oben? Ponzu ist sofort hellwach!",
-  "ponzu.eager.2": "Früh gedehnt! Schau, wie groß wir uns machen!",
+  "ponzu.greeting.2": "Dein Rücken wirkt ziemlich steif. Eine kurze Minute durchstrecken?",
+  "ponzu.greeting.3": "Arme hoch! Erst die Schultern lockern, dann geht's weiter.",
+  "ponzu.eager.1": "Oh, ganz von selbst zum Strecken gekommen! Los geht's.",
+  "ponzu.eager.2": "Nichts geht über ein frühes Durchstrecken!",
   "ponzu.cheer.1": {
-    "one": "Pfoten-stark! Groß, locker und beweglich. Ich klettere in %1 Minute wieder runter.",
-    "other": "Pfoten-stark! Groß, locker und beweglich. Ich klettere in %1 Minuten wieder runter."
+    "one": "Ahh, viel besser! Deine Schultern wirken richtig leicht. Bis in %1 Minute.",
+    "other": "Ahh, viel besser! Deine Schultern wirken richtig leicht. Bis in %1 Minuten."
   },
-  "ponzu.cheer.2": "Deine Schultern sehen zehnmal leichter aus!",
-  "ponzu.cheer.3": "Zehn von zehn Bambussprossen! Zurück auf deinen Baum.",
+  "ponzu.cheer.2": "Als wäre dir gerade ein Gewicht von den Schultern gefallen!",
+  "ponzu.cheer.3": "Schön durchgestreckt! Jetzt kannst du entspannt weitermachen.",
   "ponzu.snoozed": {
-    "one": "Okay, %1 Minute kurzes Ast-Nickerchen.",
-    "other": "Okay, %1 Minuten kurzes Ast-Nickerchen."
+    "one": "Alles klar, ich döse %1 Minute und schaue dann wieder rein.",
+    "other": "Alles klar, ich döse %1 Minuten und schaue dann wieder rein."
   },
-  "ponzu.skipped": "*lässt den Schwanz hängen* Mach keinen Buckel über deinem Bambus...",
-  "piko.tagline": "Ein sonniger Tischkaktus mit Blick auf deine Haltung",
+  "ponzu.skipped": "Na gut... aber mach keinen krummen Rücken vorm Bildschirm.",
+  "piko.tagline": "Ein kleiner Tischkaktus, der auf deinen Rücken achtet",
   "piko.greeting.1": {
-    "one": "Hallo aus der Tischecke! %1 Minute ohne Bewegung – selbst ein Kaktus reckt sich zur Sonne!",
-    "other": "Hallo aus der Tischecke! %1 Minuten ohne Bewegung – selbst ein Kaktus reckt sich zur Sonne!"
+    "one": "Hallo aus der Tischecke! %1 Minute ohne Bewegung – selbst im Topf strecke ich mich öfter.",
+    "other": "Hallo aus der Tischecke! %1 Minuten ohne Bewegung – selbst im Topf strecke ich mich öfter."
   },
-  "piko.greeting.2": "Nicht pieksig werden, aber dein Nacken hängt! Strecken wir uns zum Licht.",
-  "piko.greeting.3": "Meine Blüte ist aufgegangen, während ich auf deinen geraden Rücken gewartet habe!",
-  "piko.eager.1": "Du blühst heute früh auf! Zeit für eine Dehnung.",
-  "piko.eager.2": "Dehnen ganz ohne Pieksen? Scharfe Sache!",
+  "piko.greeting.2": "Du rückst dem Monitor immer näher. Setzen wir uns kurz aufrecht hin?",
+  "piko.greeting.3": "Ich schaue schon eine Weile zu – deine Schultern sind ganz hochgezogen.",
+  "piko.eager.1": "Selbst dran gedacht! Klasse, legen wir los.",
+  "piko.eager.2": "Früh aufgerichtet! Gönnen wir dem Rücken eine Minute.",
   "piko.cheer.1": {
-    "one": "Stehst gerade wie ein Wüstenkaktus! Bis in %1 Minute.",
-    "other": "Stehst gerade wie ein Wüstenkaktus! Bis in %1 Minuten."
+    "one": "Wieder gerade und frisch! Ich passe weiter auf – bis in %1 Minute.",
+    "other": "Wieder gerade und frisch! Ich passe weiter auf – bis in %1 Minuten."
   },
-  "piko.cheer.2": "Purer Sonnenschein! Kein steifer Nacken weit und breit.",
-  "piko.cheer.3": "Gegossen, gedehnt und bereit. Weiterwachsen!",
+  "piko.cheer.2": "Viel besser, keine Spur von Verspannung mehr.",
+  "piko.cheer.3": "So sitzt du gleich viel bequemer. Frohes Schaffen!",
   "piko.snoozed": {
-    "one": "Alles klar, Kakteen können warten. Bis in %1 Minute.",
-    "other": "Alles klar, Kakteen können warten. Bis in %1 Minuten."
+    "one": "Kein Problem, ich warte im Topf. Bis in %1 Minute.",
+    "other": "Kein Problem, ich warte im Topf. Bis in %1 Minuten."
   },
-  "piko.skipped": "Pass auf, sonst wirkst du bald stacheliger als ich!",
-  "kero.tagline": "Ein entspannter Zen-Frosch unterm Regenblatt",
+  "piko.skipped": "Na gut, beim nächsten Mal – aber nicht wieder so nach vorn beugen!",
+  "kero.tagline": "Ein entspannter Frosch für ruhige Pausen",
   "kero.greeting.1": {
-    "one": "Quak. %1 Minute auf dem Seerosenblatt. Frösche strecken sich vor jedem Sprung – kommst du mit?",
-    "other": "Quak. %1 Minuten auf dem Seerosenblatt. Frösche strecken sich vor jedem Sprung – kommst du mit?"
+    "one": "Hey. %1 Minute am Stück gearbeitet – kurz durchatmen und lockern?",
+    "other": "Hey. %1 Minuten am Stück gearbeitet – kurz durchatmen und lockern?"
   },
-  "kero.greeting.2": "Lausch dem Regen und lass die Schultern fallen. Kurze Teichpause?",
-  "kero.greeting.3": "Hier ist Kero. Dein Nacken ist gespannt wie eine Feder. Lockern wir ihn.",
-  "kero.eager.1": "Früher Sprung ins Wasser? Ruhig wie ein stiller Teich.",
-  "kero.eager.2": "Quak! Frühes Dehnen zieht die sanftesten Kreise.",
+  "kero.greeting.2": "Deine Schultern kleben fast an den Ohren. Lass sie sinken und dehn dich kurz mit mir.",
+  "kero.greeting.3": "Hier ist Kero. Dein Nacken sieht verspannt aus, lockern wir ihn langsam.",
+  "kero.eager.1": "Frühe Atempause? Schön ruhig, fangen wir an.",
+  "kero.eager.2": "Ganz ohne Hektik früh dehnen – genau richtig.",
   "kero.cheer.1": {
-    "one": "Quak-erfrischend! Locker wie ein Frosch im Sommerregen. Zurück in %1 Minute.",
-    "other": "Quak-erfrischend! Locker wie ein Frosch im Sommerregen. Zurück in %1 Minuten."
+    "one": "Schön locker! Ich schaue in %1 Minute wieder vorbei.",
+    "other": "Schön locker! Ich schaue in %1 Minuten wieder vorbei."
   },
-  "kero.cheer.2": "Ruhiger Geist, weiche Schultern. Genieß die Stille.",
-  "kero.cheer.3": "Schöner Satz! Deine Wirbelsäule atmet auf.",
+  "kero.cheer.2": "Klarer Kopf, entspannte Schultern. Weiter geht's in Ruhe.",
+  "kero.cheer.3": "Das tat gut. Dein Rücken wirkt sofort entspannter.",
   "kero.snoozed": {
-    "one": "Kein Stress. Ich treibe %1 Minute unter meinem Blatt.",
-    "other": "Kein Stress. Ich treibe %1 Minuten unter meinem Blatt."
+    "one": "Keine Eile. Ich melde mich in %1 Minute leise wieder.",
+    "other": "Keine Eile. Ich melde mich in %1 Minuten leise wieder."
   },
-  "kero.skipped": "Quak... na gut, aber entspann wenigstens deinen Kiefer.",
-  "bao.tagline": "Ein warmes Dampfbrötchen gegen jede Verspannung",
+  "kero.skipped": "Okay... lass wenigstens Kiefer und Schultern kurz locker.",
+  "bao.tagline": "Ein warmes Dampfbrötchen für gemütliche Dehnpausen",
   "bao.greeting.1": {
-    "one": "Puh, frisch aus dem Dämpfer! %1 Minute Sitzen macht Teigschultern fest – lockern wir sie!",
-    "other": "Puh, frisch aus dem Dämpfer! %1 Minuten Sitzen macht Teigschultern fest – lockern wir sie!"
+    "one": "Hey! Nach %1 Minute im Sitzen ist dein Rücken ganz fest – machen wir ihn wieder locker!",
+    "other": "Hey! Nach %1 Minuten im Sitzen ist dein Rücken ganz fest – machen wir ihn wieder locker!"
   },
-  "bao.greeting.2": "Komm dehnen, solange ich noch dampfend warm bin!",
-  "bao.greeting.3": "Deine Schultern sind fester gefaltet als mein Teigknoten. Kneten wir sie weich!",
-  "bao.eager.1": "Frühe Dim-Sum-Pause! Warme, fluffige Dehnungen kommen sofort.",
-  "bao.eager.2": "Gerufen, bevor der Dampf verfliegt! Bao freut sich.",
+  "bao.greeting.2": "Wie wär's mit einer gemütlichen Minute Dehnen zwischendurch?",
+  "bao.greeting.3": "Deine Schultern fühlen sich ganz verknotet an. Lösen wir das kurz!",
+  "bao.eager.1": "Frühe Pause! Lockern wir direkt Nacken und Schultern.",
+  "bao.eager.2": "Dehnen, bevor es zieht – sehr klug! Los geht's.",
   "bao.cheer.1": {
-    "one": "Warm, fluffig und entspannt! Nächste frische Portion in %1 Minute.",
-    "other": "Warm, fluffig und entspannt! Nächste frische Portion in %1 Minuten."
+    "one": "Warm, weich und ganz entspannt! Bis in %1 Minute.",
+    "other": "Warm, weich und ganz entspannt! Bis in %1 Minuten."
   },
-  "bao.cheer.2": "Leicht wie aufgehender Teig! Dein Nacken wirkt ganz weich.",
-  "bao.cheer.3": "Dampfend perfekt! Bleib gemütlich an der Tastatur.",
+  "bao.cheer.2": "Du wirkst direkt viel leichter, und der Nacken ist locker!",
+  "bao.cheer.3": "Eine richtig schöne kurze Pause. Viel Erfolg weiter!",
   "bao.snoozed": {
-    "one": "Okay, ich bleibe %1 Minute warm im Bambuskorb.",
-    "other": "Okay, ich bleibe %1 Minuten warm im Bambuskorb."
+    "one": "Alles klar, mach in Ruhe fertig – bis in %1 Minute.",
+    "other": "Alles klar, mach in Ruhe fertig – bis in %1 Minuten."
   },
-  "bao.skipped": "Oh, lass deine Haltung nicht kalt und zäh werden...",
-  "rolanti.tagline": "Ein Werkstatt-Frettchen gegen festgelaufene Wirbel",
+  "bao.skipped": "Okay, diesmal nicht – aber verkrampf dich nicht am Schreibtisch!",
+  "rolanti.tagline": "Ein entspanntes Frettchen in Lederjacke und Sonnenbrille",
   "rolanti.greeting.1": {
-    "one": "Hey. Du läufst seit %1 Minute im Leerlauf. Selbst ein sauberer Motor setzt sich fest – lockern wir das Chassis.",
-    "other": "Hey. Du läufst seit %1 Minuten im Leerlauf. Selbst ein sauberer Motor setzt sich fest – lockern wir das Chassis."
+    "one": "Hey. Du sitzt seit %1 Minute unverändert da. Lockern wir kurz den Rücken.",
+    "other": "Hey. Du sitzt seit %1 Minuten unverändert da. Lockern wir kurz den Rücken."
   },
-  "rolanti.greeting.2": "*rückt Sonnenbrille zurecht* Deine Haltung wirft eine Warnlampe. Eine Minute Boxenstopp.",
-  "rolanti.greeting.3": "Frettchen bestehen zu 90 % aus flexibler Wirbelsäule. Du gerade zu 0 %. Ändern wir das.",
-  "rolanti.eager.1": "Früher Boxenstopp? Saubere Telemetrie. Los geht's.",
-  "rolanti.eager.2": "Nicht mal auf die gelbe Warn-LED gewartet. Respekt.",
+  "rolanti.greeting.2": "*rückt die Sonnenbrille zurecht* Du hängst ganz schön tief vorm Bildschirm. Eine Minute Pause.",
+  "rolanti.greeting.3": "Nacken und Schultern sehen fest aus. Kurz dehnen, dann weiter.",
+  "rolanti.eager.1": "Pause gemacht, bevor ich was sagen musste? Guter Zug.",
+  "rolanti.eager.2": "Früh dran heute? Umso besser, legen wir los.",
   "rolanti.cheer.1": {
-    "one": "Spur eingestellt, Leerlauf ruhig. Nächster Check in %1 Minute.",
-    "other": "Spur eingestellt, Leerlauf ruhig. Nächster Check in %1 Minuten."
+    "one": "Passt – Rücken und Nacken sind wieder frei. Bis in %1 Minute.",
+    "other": "Passt – Rücken und Nacken sind wieder frei. Bis in %1 Minuten."
   },
-  "rolanti.cheer.2": "Kein Klopfen, kein steifer Nacken. Saubere Runde.",
-  "rolanti.cheer.3": "*stellt den Lederkragen auf* Läuft rund wie ein warmer Sechszylinder.",
+  "rolanti.cheer.2": "Verspannung weg, sauberer Reset. Kannst weitermachen.",
+  "rolanti.cheer.3": "*richtet den Jackenkragen* Sieht gut aus. Weiter so.",
   "rolanti.snoozed": {
-    "one": "Verstanden. Warte %1 Minute in der Boxengasse.",
-    "other": "Verstanden. Warte %1 Minuten in der Boxengasse."
+    "one": "Alles klar. Ich schaue in %1 Minute wieder rein.",
+    "other": "Alles klar. Ich schaue in %1 Minuten wieder rein."
   },
-  "rolanti.skipped": "Boxenstopp abgewunken? Na gut – nimm wenigstens die Schultern vom Drehzahlbegrenzer."
+  "rolanti.skipped": "Diesmal aussetzen? Okay, aber lehn dich wenigstens gerade zurück."
 }
